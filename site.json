@@ -132,6 +132,129 @@
   ],
   "Projects": [
     {
+      "Id": "prodkeeper",
+      "Title": "ProdKeeper",
+      "Categories": [
+        "Windows"
+      ],
+      "Summary": "A Windows desktop control panel for apps in production, with git, deploys, backups, CI status, live health checks, a kanban board, reports and an encrypted password vault.",
+      "Tags": [
+        "Electron",
+        "JS",
+        "Node.js",
+        "AES-256-GCM",
+        "Git",
+        "GitHub Actions"
+      ],
+      "Cover": "/assets/img/projects/prodkeeper/cover.webp",
+      "Images": [
+        "/assets/img/projects/prodkeeper/01.webp",
+        "/assets/img/projects/prodkeeper/02.webp",
+        "/assets/img/projects/prodkeeper/03.webp"
+      ],
+      "Period": "Oct 2026 – Nov 2026",
+      "LiveUrl": "",
+      "SourceUrl": "https://github.com/adnvnnn/prodkeeper"
+    },
+    {
+      "Id": "tsma-client",
+      "Title": "TSMA Client",
+      "Categories": [
+        "Web",
+        "Mobile"
+      ],
+      "Summary": "The wholesale portal for TSMA's dealers, with a product catalog, dealer prices and discounts, a cart with a shipping volume estimate, order tracking, printable pre-invoices and order notifications, in Persian.",
+      "Tags": [
+        ".NET 8",
+        "Blazor Server",
+        "Clean architecture",
+        "EF",
+        "SQL Server",
+        "Docker",
+        "RTL"
+      ],
+      "Cover": "/assets/img/projects/tsma-client/cover.webp",
+      "Images": [
+        "/assets/img/projects/tsma-client/01.webp",
+        "/assets/img/projects/tsma-client/02.webp",
+        "/assets/img/projects/tsma-client/03.webp",
+        "/assets/img/projects/tsma-client/04.webp",
+        "/assets/img/projects/tsma-client/05.webp",
+        "/assets/img/projects/tsma-client/06.webp",
+        "/assets/img/projects/tsma-client/07.webp",
+        "/assets/img/projects/tsma-client/08.webp",
+        "/assets/img/projects/tsma-client/09.webp"
+      ],
+      "Period": "Sep 2026 – Nov 2026",
+      "LiveUrl": "",
+      "SourceUrl": ""
+    },
+    {
+      "Id": "tsma-career",
+      "Title": "TSMA Career",
+      "Categories": [
+        "Web",
+        "Mobile"
+      ],
+      "Summary": "The careers portal for TSMA, a toy manufacturer, with open positions, a step-by-step application form with a photo, sign-in with a one-time phone code and a status page for each application, in Persian.",
+      "Tags": [
+        ".NET 8",
+        "Blazor Server",
+        "EF",
+        "SQL Server",
+        "Serilog",
+        "CSS",
+        "RTL"
+      ],
+      "Cover": "/assets/img/projects/tsma-career/cover.webp",
+      "Images": [
+        "/assets/img/projects/tsma-career/01.webp",
+        "/assets/img/projects/tsma-career/02.webp",
+        "/assets/img/projects/tsma-career/03.webp",
+        "/assets/img/projects/tsma-career/04.webp",
+        "/assets/img/projects/tsma-career/05.webp",
+        "/assets/img/projects/tsma-career/06.webp",
+        "/assets/img/projects/tsma-career/07.webp",
+        "/assets/img/projects/tsma-career/08.webp",
+        "/assets/img/projects/tsma-career/09.webp"
+      ],
+      "Period": "Sep 2026 – Nov 2026",
+      "LiveUrl": "",
+      "SourceUrl": ""
+    },
+    {
+      "Id": "overtime",
+      "Title": "Overtime",
+      "Categories": [
+        "Web",
+        "Mobile"
+      ],
+      "Summary": "An online sneaker store with a product catalog, brand, category and price filters, product galleries, a cart, sign-in with a one-time phone code, light and dark themes and a separate admin panel, in Persian.",
+      "Tags": [
+        ".NET 10",
+        "Blazor Server",
+        "EF",
+        "SQL Server",
+        "CSS",
+        "RTL"
+      ],
+      "Cover": "/assets/img/projects/overtime/cover.webp",
+      "Images": [
+        "/assets/img/projects/overtime/01.webp",
+        "/assets/img/projects/overtime/02.webp",
+        "/assets/img/projects/overtime/03.webp",
+        "/assets/img/projects/overtime/04.webp",
+        "/assets/img/projects/overtime/05.webp",
+        "/assets/img/projects/overtime/06.webp",
+        "/assets/img/projects/overtime/07.webp",
+        "/assets/img/projects/overtime/08.webp",
+        "/assets/img/projects/overtime/09.webp"
+      ],
+      "Period": "Aug 2026",
+      "LiveUrl": "",
+      "SourceUrl": ""
+    },
+    {
       "Id": "toysino",
       "Title": "Toysino",
       "Categories": [
@@ -222,6 +345,90 @@
       ],
       "Period": "Jun 2024 – Dec 2025",
       "LiveUrl": "https://tsma-co.ir/",
+      "SourceUrl": ""
+    },
+    {
+      "Id": "tsma-panel",
+      "Title": "TSMA Panel",
+      "Categories": [
+        "Web"
+      ],
+      "Summary": "The admin panel for TSMA's websites and portals, with a dashboard, products, wholesale pricing, orders, customers, a hiring pipeline for resumes, articles, news, banners, catalog export and role-based permissions, in Persian.",
+      "Tags": [
+        ".NET 8",
+        "Razor Pages",
+        "Clean architecture",
+        "EF",
+        "SQL Server",
+        "Google Analytics",
+        "RTL"
+      ],
+      "Cover": "/assets/img/projects/tsma-panel/cover.webp",
+      "Images": [
+        "/assets/img/projects/tsma-panel/01.webp",
+        "/assets/img/projects/tsma-panel/02.webp",
+        "/assets/img/projects/tsma-panel/03.webp",
+        "/assets/img/projects/tsma-panel/04.webp",
+        "/assets/img/projects/tsma-panel/05.webp",
+        "/assets/img/projects/tsma-panel/06.webp",
+        "/assets/img/projects/tsma-panel/07.webp",
+        "/assets/img/projects/tsma-panel/08.webp",
+        "/assets/img/projects/tsma-panel/09.webp"
+      ],
+      "Period": "Apr 2024 – Nov 2026",
+      "LiveUrl": "",
+      "SourceUrl": ""
+    },
+    {
+      "Id": "beta-games-api",
+      "Title": "BETA Games API",
+      "Categories": [
+        "API"
+      ],
+      "Summary": "A REST API for the BETA Games platform, with phone number sign-up and sign-in using SMS verification codes, JWT authentication, user management and an app version check.",
+      "Tags": [
+        ".NET 6",
+        "Web API",
+        "Clean architecture",
+        "MediatR",
+        "EF",
+        "SQL Server",
+        "JWT"
+      ],
+      "Cover": "/assets/img/projects/beta-games-api/cover.webp",
+      "Images": [
+        "/assets/img/projects/beta-games-api/01.webp",
+        "/assets/img/projects/beta-games-api/02.webp",
+        "/assets/img/projects/beta-games-api/03.webp"
+      ],
+      "Period": "Mar 2024 – Apr 2024",
+      "LiveUrl": "",
+      "SourceUrl": ""
+    },
+    {
+      "Id": "mechanic-api",
+      "Title": "Mechanic API",
+      "Categories": [
+        "API"
+      ],
+      "Summary": "A REST API for managing tools and their categories, with JWT-protected endpoints for listing, adding, editing and deleting, and an ASP.NET MVC client that consumes it.",
+      "Tags": [
+        ".NET 6",
+        "Web API",
+        "MVC",
+        "Clean architecture",
+        "MediatR",
+        "SQL Server",
+        "JWT"
+      ],
+      "Cover": "/assets/img/projects/mechanic-api/cover.webp",
+      "Images": [
+        "/assets/img/projects/mechanic-api/01.webp",
+        "/assets/img/projects/mechanic-api/02.webp",
+        "/assets/img/projects/mechanic-api/03.webp"
+      ],
+      "Period": "Feb 2024 – Mar 2024",
+      "LiveUrl": "",
       "SourceUrl": ""
     },
     {
