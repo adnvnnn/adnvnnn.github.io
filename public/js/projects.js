@@ -1,16 +1,21 @@
 // Projects page: featured carousel, project switching, filters and the scrolling list.
 
-import { qs, qsa, el, clamp, prefersReducedMotion, isStage } from './util.js';
+import { t, qs, qsa, el, clamp, prefersReducedMotion } from './util.js';
 import { bindRowArrows } from './row-arrows.js';
 
-/** A link with a destination, or a disabled one (no href, aria-disabled) when the project has none. */
+/** Keep placeholders out of the link list when a project has no public URL. */
 function setLink(link, url) {
   const ok = Boolean(url) && url !== '#';
-  if (ok) link.setAttribute('href', url);
-  else link.removeAttribute('href');
-  if (ok) link.removeAttribute('aria-disabled');
-  else link.setAttribute('aria-disabled', 'true');
-  link.tabIndex = ok ? 0 : -1;
+  const next = document.createElement(ok ? 'a' : 'span');
+  next.className = link.className;
+  if (link.dataset.role) next.dataset.role = link.dataset.role;
+  if (ok) Object.assign(next, { href: url, target: '_blank', rel: 'noopener noreferrer' });
+  else {
+    next.setAttribute('aria-disabled', 'true');
+    next.hidden = link.dataset.role === 'live';
+  }
+  next.append(...link.childNodes);
+  link.replaceWith(next);
 }
 
 /* ==========================================================================================
@@ -46,7 +51,7 @@ export function createCarousel(root) {
   function rebuildDots() {
     dots.replaceChildren(
       ...slides().map((_, i) => {
-        const dot = el('button', { class: 'carousel__dot', type: 'button', 'aria-label': `Show image ${i + 1}` });
+        const dot = el('button', { class: 'carousel__dot', type: 'button', 'aria-label': `${t('Show image', 'نمایش تصویر')} ${i + 1}` });
         dot.addEventListener('click', () => goTo(i, { user: true }));
         return dot;
       }),
@@ -142,14 +147,20 @@ export function createCarousel(root) {
         ...urls.map((src, i) =>
           el(
             'li',
-            { class: 'carousel__slide', 'aria-roledescription': 'slide', 'aria-label': `${i + 1} of ${urls.length}` },
-            el('img', { src, alt: `${alt} screenshot ${i + 1}`, width: 1586, height: 889, decoding: 'async', draggable: 'false' }),
+            { class: 'carousel__slide', 'aria-roledescription': t('slide', 'اسلاید'), 'aria-label': `${i + 1} ${t('of', 'از')} ${urls.length}` },
+            el('img', { src, alt: `${alt} ${t('screenshot', 'تصویر')} ${i + 1}`, width: 1586, height: 889, decoding: 'async', draggable: 'false' }),
           ),
         ),
       );
-      index = 0;
+      // Keep the current position. If the new gallery is shorter, snap to its last slide.
+      const shorter = index >= urls.length;
+      if (shorter) track.style.transition = 'none';
       rebuildDots();
       paint();
+      if (shorter) {
+        void track.offsetWidth;
+        track.style.removeProperty('transition');
+      }
       restart();
     },
   };
@@ -185,10 +196,10 @@ export function initProjects() {
 
   /* ----- featured project -------------------------------------------------------------- */
   function select(id) {
-    const project = byId.get(id);
+    const project = id ? byId.get(id) : projects[0];
     if (!project || !featured) return;
 
-    featured.dataset.featured = id;
+    featured.dataset.featured = project.id;
     qs('.featured__title', featured).textContent = project.title;
     const period = qs('.featured__period', featured);
     period.textContent = project.period;
@@ -199,14 +210,13 @@ export function initProjects() {
     const live = qs('[data-role="live"]', featured);
     const source = qs('[data-role="source"]', featured);
     setLink(live, project.liveUrl);
-    live.hidden = !project.liveUrl;
     setLink(source, project.sourceUrl);
     carousel?.setImages(project.images, project.title);
 
     for (const card of cards) {
-      const active = card.dataset.project === id;
+      const active = card.dataset.project === project.id;
       card.classList.toggle('is-selected', active);
-      card.setAttribute('aria-pressed', String(active));
+      card.setAttribute('aria-current', id && active ? 'page' : 'false');
     }
 
     featured.classList.remove('is-swapping');
@@ -218,20 +228,20 @@ export function initProjects() {
     }
   }
 
-  for (const card of cards) {
-    card.addEventListener('click', () => {
-      select(card.dataset.project);
-      // on narrow screens the featured card sits above the list: bring it into view
-      if (!isStage()) {
-        featured.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
-      }
-    });
-  }
-
-  document.addEventListener('portfolio:select-project', (event) => select(event.detail.id));
+  // Changing the featured content can resize the area above the row on phones.
+  // Keep the cards in place instead of scrolling the page to the gallery.
+  document.addEventListener('portfolio:select-project', ({ detail }) => {
+    const top = page.hidden ? null : track.getBoundingClientRect().top;
+    const left = track.scrollLeft;
+    select(detail.id);
+    if (top === null) return;
+    const shift = track.getBoundingClientRect().top - top;
+    if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+    if (track.scrollLeft !== left) track.scrollLeft = left;
+  });
 
   /* ----- filters --------------------------------------------------------------------------- */
-  function applyFilter(filter) {
+  function applyFilter(filter, left = 0) {
     const all = filter.toLowerCase() === 'all';
     for (const chip of chips) {
       const active = chip.dataset.filter === filter;
@@ -255,7 +265,7 @@ export function initProjects() {
         item.addEventListener('animationend', () => item.classList.remove('is-entering'), { once: true });
       }
     }
-    track.scrollTo({ left: 0 });
+    track.scrollTo({ left, behavior: 'instant' });
     syncArrows();
   }
 
@@ -263,4 +273,13 @@ export function initProjects() {
 
   /* ----- list arrows ------------------------------------------------------------------------- */
   const syncArrows = prevButton && nextButton ? bindRowArrows(track, prevButton, nextButton) : () => {};
+  function restoreRow(row) {
+    if (!row || page.hidden) return;
+    const chip = chips.find(button => button.dataset.filter === row.filter);
+    if (chip && !chip.classList.contains('is-active')) applyFilter(row.filter, row.left);
+    else track.scrollTo({ left: row.left, behavior: 'instant' });
+    syncArrows();
+  }
+  restoreRow(history.state?.row);
+  window.addEventListener('popstate', event => restoreRow(event.state?.row));
 }

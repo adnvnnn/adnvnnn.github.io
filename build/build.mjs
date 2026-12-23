@@ -14,7 +14,32 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = resolve(root, 'public');
 const outDir = resolve(root, 'dist');
 
-const site = JSON.parse(readFileSync(resolve(root, 'site.json'), 'utf8'));
+import { metadata } from './seo.mjs';
+import { persian } from './fa.mjs';
+const english = JSON.parse(readFileSync(resolve(root, 'site.json'), 'utf8'));
+
+/* ----- write ---------------------------------------------------------------------------------------------------- */
+rmSync(outDir, { recursive: true, force: true });
+cpSync(publicDir, outDir, { recursive: true });
+// Local servers may serve .mjs as text/plain, blocking the entire module graph.
+cpSync(resolve(root, 'build/seo.mjs'), resolve(outDir, 'js/seo.js'));
+
+const write = (file, html) => {
+  const target = resolve(outDir, file);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, html);
+};
+
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ENTITIES[char]);
+const origin = new URL(english.SiteUrl).origin;
+const urls = [];
+const safeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+for (const fa of [false, true]) {
+const site = fa ? persian(english) : english;
+const t = (en, translation) => fa ? translation : en;
+const prefix = fa ? '/fa' : '';
+const pathFor = section => section === 'home' ? '/' : '/' + section + '/';
 
 /* ----- content, with the defaults the old models had ------------------------------------------------------------ */
 const owner = {
@@ -40,8 +65,6 @@ const slides = (project) => (project.Images.length > 0 ? project.Images : [proje
 const showsOn = (link, page) => link.Show.length === 0 || link.Show.some((p) => p.toLowerCase() === page);
 
 /* ----- helpers -------------------------------------------------------------------------------------------------- */
-const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
-const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ENTITIES[char]);
 
 /** A path under public/ with a content hash, so a changed file is never served stale from the browser cache. */
 const hashes = new Map();
@@ -73,30 +96,73 @@ const attr = (name, value) => (value == null || value === false ? '' : ` ${name}
 const hasLink = (url) => Boolean(url) && url.trim() !== '' && url !== '#';
 
 const SECTIONS = ['home', 'profile', 'projects', 'contact'];
-const titleFor = (section) =>
-  ({
-    profile: `Profile · ${fullName}`,
-    projects: `Projects · ${fullName}`,
-    contact: `Contact · ${fullName}`,
-  })[section] ?? `${fullName} · ${owner.Role}`;
+const config = {
+  origin, lang: t('en', 'fa'), name: fullName, role: owner.Role,
+  siteName: english.Owner.FirstName + ' ' + english.Owner.LastName,
+  profiles: socials.map(link => link.Url).filter(url => /^https?:/.test(url)),
+  sections: {
+    home: {
+      type: 'WebPage', label: t('Home', 'خانه'),
+      title: fullName + t(' | Full-Stack .NET Developer', ' | توسعه‌دهندهٔ فول‌استک دات‌نت'),
+      description: t(
+        'Explore ' + fullName + '’s portfolio of ASP.NET Core applications, online stores, REST APIs and Windows software. Available for freelance development.',
+        'نمونه‌کارهای ' + fullName + ' در توسعهٔ وب با دات‌نت، فروشگاه اینترنتی، طراحی API و نرم‌افزار ویندوز را ببینید و برای همکاری پروژه‌ای تماس بگیرید.'),
+    },
+    profile: {
+      type: 'ProfilePage', label: t('Profile', 'دربارهٔ من'),
+      title: t('About ', 'دربارهٔ ') + fullName + t(' | Skills & Resume', ' | مهارت‌ها و رزومه'),
+      description: t(
+        'Get to know ' + fullName + ' and his approach to software architecture, clean code and web development with ASP.NET Core, Blazor and SQL Server.',
+        'با ' + fullName + '، رویکرد او به معماری نرم‌افزار و کدنویسی و مهارت‌هایش در توسعهٔ وب با ASP.NET Core، Blazor و SQL Server آشنا شوید.'),
+    },
+    projects: {
+      type: 'CollectionPage', label: t('Projects', 'پروژه‌ها'),
+      title: t('Web, API & Windows Projects | ', 'نمونه‌کارهای وب، API و ویندوز | ') + fullName,
+      description: t(
+        'Browse projects by ' + fullName + ', from e-commerce and hiring portals to developer tools and REST APIs. View screenshots and the technologies behind each build.',
+        'پروژه‌های ' + fullName + ' را از فروشگاه آنلاین و سامانهٔ استخدام تا ابزارهای توسعه و API، همراه با تصاویر و فناوری‌های هر پروژه بررسی کنید.'),
+    },
+    contact: {
+      type: 'ContactPage', label: t('Contact', 'تماس'),
+      title: t('Contact ', 'تماس با ') + fullName + t(' | Freelance Development', ' | همکاری پروژه‌ای'),
+      description: t(
+        'Contact ' + fullName + ' about freelance web development, .NET applications and software architecture. Share your project by email or use the contact form.',
+        'برای سفارش پروژهٔ وب، توسعهٔ نرم‌افزار دات‌نت یا مشاورهٔ معماری نرم‌افزار، با ' + fullName + ' از طریق ایمیل یا فرم تماس در ارتباط باشید.'),
+    },
+  },
+};
+
+function seoHead(page, id) {
+  if (!page) return '<title>' + t('Page not found', 'صفحه پیدا نشد') + '</title><meta name="robots" content="noindex" />';
+  const head = metadata(config, data, page, id);
+  const tag = (name, attrs) => '<' + name + ' data-seo' +
+    Object.entries(attrs).map(([key, value]) => attr(key, value)).join('') + ' />';
+  return [
+    '<title>' + esc(head.title) + '</title>',
+    ...head.links.map(link => tag('link', link)),
+    ...head.meta.map(meta => tag('meta', meta)),
+    '<script data-seo type="application/ld+json">' + safeJson(head.graph) + '</script>',
+    '<script id="seo-config" type="application/json">' + safeJson(config) + '</script>',
+  ].join('\n    ');
+}
 
 const hiddenAttrs = (active) => (active ? '' : ' hidden="hidden" inert="inert"');
 
 /* ----- pieces --------------------------------------------------------------------------------------------------- */
 function sidebar(active) {
   const items = [
-    ['home', '/', 'Home', 'home'],
-    ['profile', '/profile', 'Profile', 'user'],
-    ['projects', '/projects', 'projects', 'grid'],
-    ['contact', '/contact', 'Contact', 'call'],
+    ['home', '/', t('Home', 'خانه'), 'home'],
+    ['profile', '/profile/', t('Profile', 'دربارهٔ من'), 'user'],
+    ['projects', '/projects/', t('projects', 'پروژه‌ها'), 'grid'],
+    ['contact', '/contact/', t('Contact', 'تماس'), 'call'],
   ];
   const links = items
     .map(([key, href, label, iconName]) => {
       const on = active === key;
       return `
                 <li>
-                    <a class="nav__link${on ? ' is-active' : ''}" href="${href}" data-page="${key}"
-                       data-title="${esc(titleFor(key))}"${on ? ' aria-current="page"' : ''}>
+                    <a class="nav__link${on ? ' is-active' : ''}" href="${prefix}${href}" data-alternate="${fa ? '' : '/fa'}${href}" data-page="${key}"
+                       ${on ? ' aria-current="page"' : ''}>
                         ${icon(iconName, 'nav__icon')}
                         <span class="nav__label">${label}</span>
                     </a>
@@ -105,15 +171,15 @@ function sidebar(active) {
     .join('');
 
   return `<aside class="sidebar glass-host" data-glass="sidebar">
-    <p class="sidebar__brand">Explore</p>
+    <p class="sidebar__brand">${t('Explore', 'فهرست')}</p>
 
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label="${t('Primary', 'منوی اصلی')}">
         <span class="nav__pill" aria-hidden="true"></span>
         <ul class="nav__list">${links}
         </ul>
     </nav>
 
-    <p class="sidebar__copy">Copyright © ${new Date().getFullYear()} - ${esc(fullName)}</p>
+    <p class="sidebar__copy">${t('Copyright', 'حق نشر')} © ${new Date().getFullYear()} - ${esc(fullName)}</p>
 </aside>`;
 }
 
@@ -148,7 +214,7 @@ function pageHome(active) {
 
   return `<section class="page page--home" id="page-home" data-page="home" aria-labelledby="home-title"${hiddenAttrs(active)}>
 
-    <h1 class="page__title" id="home-title">Home</h1>
+    <h1 class="page__title" id="home-title">${t('Home', 'خانه')}</h1>
 
     <div class="hero hero--home glass-host${owner.ShowPhoto ? '' : ' hero--no-photo'}" data-glass="card">
         <div class="hero__text">
@@ -159,34 +225,34 @@ function pageHome(active) {
           owner.ShowPhoto
             ? `
         <img class="hero__portrait" src="${v('/assets/img/portrait-side.webp')}"
-             alt="Portrait of ${esc(fullName)}" width="187" height="217" decoding="async" />`
+             alt="${t('Portrait of', 'تصویر')} ${esc(fullName)}" width="187" height="217" decoding="async" />`
             : ''
         }
     </div>
 
     <div class="home-row">
         <p class="pitch glass-host" data-glass="pill"><span>${esc(owner.Pitch)}</span></p>
-        <a class="btn btn--primary btn--xl" href="/contact" data-page="contact"><span>Hire Me</span></a>
-        <a class="btn btn--glass btn--xl glass-host" data-glass="button" href="/projects" data-page="projects"><span>Projects</span></a>
+        <a class="btn btn--primary btn--xl" href="${prefix}/contact/" data-page="contact"><span>${t('Hire Me', 'همکاری با من')}</span></a>
+        <a class="btn btn--glass btn--xl glass-host" data-glass="button" href="${prefix}/projects/" data-page="projects"><span>${t('Projects', 'پروژه‌ها')}</span></a>
     </div>
 
     <div class="home-skills">
-        <h2 class="label">Main Skills</h2>
+        <h2 class="label">${t('Main Skills', 'مهارت‌های اصلی')}</h2>
         <ul class="bars">${bars}
         </ul>
     </div>
 ${
   latest
     ? `
-    <a class="latest" href="/projects" data-page="projects" data-project="${esc(latest.Id)}">
+    <a class="latest" href="${prefix}/projects/${esc(latest.Id)}/" data-page="projects" data-project="${esc(latest.Id)}">
         <img class="latest__img" src="${v(latest.Cover)}"
-             alt="" width="1406" height="889" loading="lazy" decoding="async" />
-        <span class="latest__title">My Latest Project ${icon('fire', 'latest__fire')}</span>
+             alt="${esc(latest.Title)}" width="1406" height="889" loading="${active ? 'eager' : 'lazy'}" decoding="async" />
+        <span class="latest__title">${t('My Latest Project', 'آخرین پروژهٔ من')} ${icon('fire', 'latest__fire')}</span>
     </a>
 `
     : ''
 }
-    <ul class="socials socials--column" aria-label="Social links">${socialList('home', '', 'social')}
+    <ul class="socials socials--column" aria-label="${t('Social links', 'شبکه‌های اجتماعی')}">${socialList('home', '', 'social')}
     </ul>
 </section>`;
 }
@@ -195,8 +261,8 @@ function pageProfile(active) {
   const resumeExists =
     owner.ResumeUrl.trim() !== '' && existsSync(resolve(publicDir, `.${owner.ResumeUrl}`));
   const resume = resumeExists
-    ? `<a class="btn btn--primary btn--md" href="${esc(owner.ResumeUrl)}" download><span>Download Resume</span></a>`
-    : `<button class="btn btn--primary btn--md" type="button" data-toast="The resume file hasn’t been added yet."><span>Download Resume</span></button>`;
+    ? `<a class="btn btn--primary btn--md" href="${esc(owner.ResumeUrl)}" download><span>${t('Download Resume', 'دانلود رزومه')}</span></a>`
+    : `<button class="btn btn--primary btn--md" type="button" data-toast="${t('The resume file hasn’t been added yet.', 'فایل رزومه هنوز اضافه نشده است.')}"><span>${t('Download Resume', 'دانلود رزومه')}</span></button>`;
 
   const tiles = skills
     .map((skill) => {
@@ -217,7 +283,7 @@ function pageProfile(active) {
 
   return `<section class="page page--profile" id="page-profile" data-page="profile" aria-labelledby="profile-title"${hiddenAttrs(active)}>
 
-    <h1 class="page__title" id="profile-title">Profile</h1>
+    <h1 class="page__title" id="profile-title">${t('Profile', 'دربارهٔ من')}</h1>
 
     <div class="hero hero--profile glass-host${owner.ShowPhoto ? '' : ' hero--no-photo'}" data-glass="card">
         <div class="hero__text">
@@ -232,15 +298,15 @@ function pageProfile(active) {
           owner.ShowPhoto
             ? `
         <img class="hero__portrait" src="${v('/assets/img/portrait-front.webp')}"
-             alt="Portrait of ${esc(fullName)}" width="356" height="406" decoding="async" />`
+             alt="${t('Portrait of', 'تصویر')} ${esc(fullName)}" width="356" height="406" decoding="async" />`
             : ''
         }
     </div>
 
-    <h2 class="label label--skills">Skills</h2>
+    <h2 class="label label--skills">${t('Skills', 'مهارت‌ها')}</h2>
 
     <div class="tray glass-host" data-glass="tray">
-        <button class="tray__nav tray__nav--prev" type="button" aria-label="Scroll skills left" disabled>${icon('chevron-left')}</button>
+        <button class="tray__nav tray__nav--prev" type="button" aria-label="${t('Scroll skills left', 'حرکت مهارت‌ها به چپ')}" disabled>${icon('chevron-left')}</button>
         <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
             <defs>
                 <linearGradient id="liquid-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="156" y2="0">
@@ -254,33 +320,38 @@ function pageProfile(active) {
         </svg>
         <ul class="tiles">${tiles}
         </ul>
-        <button class="tray__nav tray__nav--next" type="button" aria-label="Scroll skills right" disabled>${icon('chevron-right')}</button>
+        <button class="tray__nav tray__nav--next" type="button" aria-label="${t('Scroll skills right', 'حرکت مهارت‌ها به راست')}" disabled>${icon('chevron-right')}</button>
     </div>
 </section>`;
 }
 
-function pageProjects(active) {
-  const featured = projects[0];
+const data = projects.map((p) => ({
+  id: p.Id,
+  title: p.Title,
+  summary: p.Summary,
+  categories: p.Categories,
+  tags: p.Tags,
+  images: slides(p).map(v),
+  period: p.Period,
+  liveUrl: p.LiveUrl,
+  sourceUrl: p.SourceUrl,
+}));
+
+function pageProjects(active, project) {
+  const featured = project ?? projects[0];
   const used = new Set(projects.flatMap((p) => p.Categories.map((c) => c.toLowerCase())));
-  const data = projects.map((p) => ({
-    id: p.Id,
-    title: p.Title,
-    summary: p.Summary,
-    categories: p.Categories,
-    tags: p.Tags,
-    images: slides(p).map(v),
-    period: p.Period,
-    liveUrl: p.LiveUrl,
-    sourceUrl: p.SourceUrl,
-  }));
   // the data sits inside a <script>: keep any "</script>" or "<!--" in the text from ending it
   const json = JSON.stringify(data).replace(/[<>&']/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
-  const link = (url) => `${hasLink(url) ? attr('href', url) : ''}${hasLink(url) ? '' : ' aria-disabled="true" tabindex="-1"'}`;
+  function projectAction(role, style, url, label) {
+    const attrs = `class="btn btn--${style} btn--sm" data-role="${role}"`;
+    if (!hasLink(url)) return `<span ${attrs} aria-disabled="true"${role === 'live' ? ' hidden' : ''}>${label}</span>`;
+    return `<a ${attrs} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  }
 
   const featuredBlock = featured
     ? `
-    <h2 class="label label--featured">Featured Project</h2>
+    <h2 class="label label--featured">${t('Featured Project', 'پروژهٔ منتخب')}</h2>
 
     <article class="featured glass-host" data-glass="card" data-featured="${esc(featured.Id)}">
         <div class="featured__info">
@@ -293,25 +364,21 @@ function pageProjects(active) {
                 <li class="tag">${esc(tag)}</li>`).join('')}
             </ul>
             <div class="featured__actions">
-                <a class="btn btn--primary btn--sm" data-role="live"${hasLink(featured.LiveUrl) ? '' : ' hidden'}${link(featured.LiveUrl)}
-                   target="_blank" rel="noopener noreferrer">Visit Website</a>
-                <a class="btn btn--white btn--sm" data-role="source"${link(featured.SourceUrl)}
-                   target="_blank" rel="noopener noreferrer">
-                    source code ${icon('github', 'btn__icon')}
-                </a>
+                ${projectAction('live', 'primary', featured.LiveUrl, t('Visit Website', 'مشاهدهٔ سایت'))}
+                ${projectAction('source', 'white', featured.SourceUrl, t('source code', 'کد منبع') + ' ' + icon('github', 'btn__icon'))}
             </div>
         </div>
 
-        <div class="featured__media carousel" data-carousel aria-roledescription="carousel" aria-label="Project screenshots">
+        <div class="featured__media carousel" data-carousel aria-roledescription="${t('carousel', 'گالری')}" aria-label="${t('Project screenshots', 'تصاویر پروژه')}">
             <ul class="carousel__track">${slides(featured).map((slide, i, all) => `
-                <li class="carousel__slide" aria-roledescription="slide" aria-label="${i + 1} of ${all.length}">
-                    <img src="${v(slide)}" alt="${esc(featured.Title)} screenshot ${i + 1}" width="1586" height="889"
-                         loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" draggable="false" />
+                <li class="carousel__slide" aria-roledescription="${t('slide', 'اسلاید')}" aria-label="${i + 1} ${t('of', 'از')} ${all.length}">
+                    <img src="${v(slide)}" alt="${esc(featured.Title)} ${t('screenshot', 'تصویر')} ${i + 1}" width="1586" height="889"
+                         loading="${active && i === 0 ? 'eager' : 'lazy'}" decoding="async" draggable="false" />
                 </li>`).join('')}
             </ul>
-            <button class="carousel__nav carousel__nav--prev" type="button" aria-label="Previous image">${icon('chevron-left')}</button>
-            <button class="carousel__nav carousel__nav--next" type="button" aria-label="Next image">${icon('chevron-right')}</button>
-            <div class="carousel__dots" role="group" aria-label="Choose image"></div>
+            <button class="carousel__nav carousel__nav--prev" type="button" aria-label="${t('Previous image', 'تصویر قبلی')}">${icon('chevron-left')}</button>
+            <button class="carousel__nav carousel__nav--next" type="button" aria-label="${t('Next image', 'تصویر بعدی')}">${icon('chevron-right')}</button>
+            <div class="carousel__dots" role="group" aria-label="${t('Choose image', 'انتخاب تصویر')}"></div>
         </div>
     </article>
 `
@@ -322,7 +389,7 @@ function pageProjects(active) {
     .map((f) => {
       const all = f.toLowerCase() === 'all';
       return `
-            <button class="chip${all ? ' is-active' : ''}" type="button" data-filter="${esc(f)}" aria-pressed="${all}">${esc(f)}</button>`;
+            <button class="chip${all ? ' is-active' : ''}" type="button" data-filter="${esc(f)}" aria-pressed="${all}">${esc(fa ? ({ All: 'همه', Web: 'وب', Mobile: 'موبایل', Windows: 'ویندوز' })[f] ?? f : f)}</button>`;
     })
     .join('');
 
@@ -331,33 +398,33 @@ function pageProjects(active) {
       const isFeatured = featured && p.Id === featured.Id;
       return `
             <li class="plist__item" data-category="${esc(p.Categories.join('|'))}">
-                <button class="pcard${isFeatured ? ' is-selected' : ''}" type="button" data-project="${esc(p.Id)}"
-                        aria-pressed="${Boolean(isFeatured)}">
+                <a class="pcard${isFeatured ? ' is-selected' : ''}" href="${prefix}/projects/${esc(p.Id)}/" data-page="projects" data-project="${esc(p.Id)}"
+                        aria-current="${project === p ? 'page' : 'false'}">
                     <img class="pcard__img" src="${v(p.Cover)}" alt="" width="763" height="580"
                          loading="lazy" decoding="async" draggable="false" />
                     <span class="pcard__title">${esc(p.Title)}</span>
                     ${icon('arrow-up-right', 'pcard__arrow')}
-                </button>
+                </a>
             </li>`;
     })
     .join('');
 
   return `<section class="page page--projects" id="page-projects" data-page="projects" aria-labelledby="projects-title"${hiddenAttrs(active)}>
 
-    <h1 class="page__title" id="projects-title">Projects</h1>
-    <p class="page__sub">selected work that solve problems and deliver impact</p>
+    <h1 class="page__title" id="projects-title">${esc(project?.Title ?? config.sections.projects.label)}</h1>
+    <p class="page__sub">${t('Web applications, online stores, REST APIs and Windows software', 'وب‌اپلیکیشن‌ها، فروشگاه‌های آنلاین، سرویس‌های REST و نرم‌افزارهای ویندوز')}</p>
 ${featuredBlock}
     <div class="plist-head">
-        <h2 class="label label--all">All Projects</h2>
-        <div class="chips" role="group" aria-label="Filter projects">${chips}
+        <h2 class="label label--all">${t('All Projects', 'همهٔ پروژه‌ها')}</h2>
+        <div class="chips" role="group" aria-label="${t('Filter projects', 'فیلتر پروژه‌ها')}">${chips}
         </div>
     </div>
 
     <div class="plist" data-plist>
-        <button class="plist__nav plist__nav--prev" type="button" aria-label="Scroll projects left">${icon('chevron-left')}</button>
+        <button class="plist__nav plist__nav--prev" type="button" aria-label="${t('Scroll projects left', 'حرکت پروژه‌ها به چپ')}">${icon('chevron-left')}</button>
         <ul class="plist__track">${cards}
         </ul>
-        <button class="plist__nav plist__nav--next" type="button" aria-label="Scroll projects right">${icon('chevron-right')}</button>
+        <button class="plist__nav plist__nav--next" type="button" aria-label="${t('Scroll projects right', 'حرکت پروژه‌ها به راست')}">${icon('chevron-right')}</button>
     </div>
 
     <script type="application/json" id="projects-data">${json}</script>
@@ -366,22 +433,22 @@ ${featuredBlock}
 
 function pageContact(active) {
   const details = [
-    ['mail', 'E-Mail', contact.Email, 'mailto:', 'Copy e-mail address'],
-    ['phone', 'Phone', contact.Phone, 'tel:', 'Copy phone number'],
-    ['pin', 'Location', contact.Location, null, 'Copy location'],
+    ['mail', t('E-Mail', 'ایمیل'), contact.Email, 'mailto:', t('Copy e-mail address', 'کپی ایمیل')],
+    ['phone', t('Phone', 'تلفن'), contact.Phone, 'tel:', t('Copy phone number', 'کپی شماره تلفن')],
+    ['pin', t('Location', 'محل سکونت'), contact.Location, null, t('Copy location', 'کپی محل سکونت')],
   ];
   // A detail left empty in site.json shows as a dimmed "Not available yet" row, with its copy button off.
   const rows = details
     .map(([iconName, label, value, prefix, copyLabel]) => {
       const filled = value.trim() !== '';
       const shown = !filled
-        ? '<span class="info__value">Not available yet</span>'
+        ? `<span class="info__value">${t('Not available yet', 'در دسترس نیست')}</span>`
         : prefix
           ? `<a class="info__value" href="${prefix}${esc(value)}">${esc(value)}</a>`
           : `<span class="info__value">${esc(value)}</span>`;
       const copy = filled
         ? `<button class="copy" type="button" data-copy="${esc(value)}" aria-label="${copyLabel}">${icon('copy')}</button>`
-        : `<button class="copy" type="button" disabled aria-label="${copyLabel} (not available yet)">${icon('copy')}</button>`;
+        : `<button class="copy" type="button" disabled aria-label="${copyLabel} ${t('(not available yet)', '(در دسترس نیست)')}">${icon('copy')}</button>`;
       return `
             <li class="info__row${filled ? '' : ' info__row--off'}">
                 <span class="info__badge">${icon(iconName)}</span>
@@ -396,18 +463,18 @@ function pageContact(active) {
 
   return `<section class="page page--contact" id="page-contact" data-page="contact" aria-labelledby="contact-title"${hiddenAttrs(active)}>
 
-    <h1 class="page__title" id="contact-title">Contact</h1>
+    <h1 class="page__title" id="contact-title">${t('Contact', 'تماس')}</h1>
     <p class="page__sub">${esc(contact.Subtitle)}</p>
 
     <div class="card card--info glass-host" data-glass="card">
-        <h2 class="card__title">Let’s Connect</h2>
+        <h2 class="card__title">${t('Let’s Connect', 'در ارتباط باشیم')}</h2>
         <p class="card__lead">${esc(contact.Intro)}</p>
 
         <ul class="info">${rows}
             <li class="info__row">
                 <span class="info__badge">${icon('clock')}</span>
                 <span class="info__text">
-                    <span class="info__label">Availability</span>
+                    <span class="info__label">${t('Availability', 'وضعیت همکاری')}</span>
                     <span class="info__value">${esc(contact.Availability)}</span>
                 </span>
                 <span class="info__status"><span class="dot" aria-hidden="true"></span>${esc(contact.AvailabilityBadge)}</span>
@@ -415,39 +482,39 @@ function pageContact(active) {
         </ul>
 
         <div class="follow">
-            <h3 class="follow__title">Follow Me On Socials</h3>
-            <ul class="socials socials--row" aria-label="Social links">${socialList('contact', '', 'social social--glass')}
+            <h3 class="follow__title">${t('Follow Me On Socials', 'در شبکه‌های اجتماعی دنبال کنید')}</h3>
+            <ul class="socials socials--row" aria-label="${t('Social links', 'شبکه‌های اجتماعی')}">${socialList('contact', '', 'social social--glass')}
             </ul>
         </div>
     </div>
 
     <form class="card card--form glass-host" data-glass="card" data-contact-form action="/api/contact" method="post" novalidate>
-        <h2 class="card__title">Send a Message</h2>
+        <h2 class="card__title">${t('Send a Message', 'ارسال پیام')}</h2>
 
         <div class="field">
-            <label class="field__label" for="cf-name">Your Name</label>
-            <input class="field__input" id="cf-name" name="name" type="text" placeholder="Write Your Name" autocomplete="name" maxlength="100" required />
+            <label class="field__label" for="cf-name">${t('Your Name', 'نام شما')}</label>
+            <input class="field__input" id="cf-name" name="name" type="text" placeholder="${t('Write Your Name', 'نامتان را بنویسید')}" autocomplete="name" maxlength="100" required />
             <p class="field__error" id="cf-name-error" hidden></p>
         </div>
         <div class="field">
-            <label class="field__label" for="cf-email">Your E-Mail</label>
-            <input class="field__input" id="cf-email" name="email" type="email" placeholder="Write Your E-Mail" autocomplete="email" maxlength="200" required />
+            <label class="field__label" for="cf-email">${t('Your E-Mail', 'ایمیل شما')}</label>
+            <input class="field__input" id="cf-email" name="email" type="email" placeholder="${t('Write Your E-Mail', 'ایمیلتان را بنویسید')}" autocomplete="email" maxlength="200" required />
             <p class="field__error" id="cf-email-error" hidden></p>
         </div>
         <div class="field">
-            <label class="field__label" for="cf-subject">Subject</label>
-            <input class="field__input" id="cf-subject" name="subject" type="text" placeholder="What’s This About" maxlength="150" required />
+            <label class="field__label" for="cf-subject">${t('Subject', 'موضوع')}</label>
+            <input class="field__input" id="cf-subject" name="subject" type="text" placeholder="${t('What’s This About', 'موضوع پیام چیست؟')}" maxlength="150" required />
             <p class="field__error" id="cf-subject-error" hidden></p>
         </div>
         <div class="field field--area">
-            <label class="field__label" for="cf-message">Message</label>
-            <textarea class="field__input field__input--area" id="cf-message" name="message" placeholder="Tell Me About Your Project" maxlength="5000" required></textarea>
+            <label class="field__label" for="cf-message">${t('Message', 'پیام')}</label>
+            <textarea class="field__input field__input--area" id="cf-message" name="message" placeholder="${t('Tell Me About Your Project', 'از پروژه‌تان برایم بنویسید')}" maxlength="5000" required></textarea>
             <p class="field__error" id="cf-message-error" hidden></p>
         </div>
 
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-        <button class="btn btn--primary btn--send" type="submit"><span class="btn__label">Send Message</span></button>
+        <button class="btn btn--primary btn--send" type="submit"><span class="btn__label">${t('Send Message', 'ارسال پیام')}</span></button>
         <p class="form__status" role="status" aria-live="polite" hidden></p>
     </form>
 </section>`;
@@ -467,22 +534,18 @@ function analyticsSnippet() {
     <script>document.addEventListener('portfolio:page-shown', function () { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname.endsWith('/') ? location.pathname : location.pathname + '/' }); });</script>`;
 }
 
-function document_(title, description, body) {
-  const css = ['tokens', 'base', 'glass', 'shell', 'components', 'home', 'profile', 'projects', 'contact', 'motion']
+function document_(body, page, id) {
+  const css = ['tokens', 'base', 'glass', 'shell', 'components', 'home', 'profile', 'projects', 'contact', 'motion', 'language']
     .map((name) => `    <link rel="stylesheet" href="${v(`/css/${name}.css`)}" />`)
     .join('\n');
   return `<!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="${t('en', 'fa')}" dir="${t('ltr', 'rtl')}" class="no-js">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>${esc(title)}</title>
-    <meta name="description" content="${esc(description)}" />
+    ${seoHead(page, id)}
     <meta name="theme-color" content="#4a4d55" />
     <meta name="color-scheme" content="dark" />
-    <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="${v('/assets/favicon/favicon-96x96.png')}" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="${v('/assets/favicon/favicon.svg')}" />
     <link rel="shortcut icon" href="${v('/assets/favicon/favicon.ico')}" />
@@ -490,7 +553,7 @@ function document_(title, description, body) {
     <meta name="apple-mobile-web-app-title" content="${esc(owner.FirstName)}" />
     <link rel="manifest" href="${v('/assets/favicon/site.webmanifest')}" />
     <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-
+    ${fa ? '<link rel="preload" href="/assets/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />' : ''}
 ${css}
 
     <script>document.documentElement.className = 'js';</script>
@@ -503,14 +566,14 @@ ${css}
 `;
 }
 
-function indexPage(active) {
+function indexPage(active, project) {
   const body = `${sprite}
 
 <div class="bg" aria-hidden="true">
     <img src="${v('/assets/img/bg.webp')}" alt="" width="1926" height="872" decoding="async" fetchpriority="high" />
 </div>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">${t('Skip to content', 'رفتن به محتوا')}</a>
 
 <div class="stage">
     <div class="canvas">
@@ -518,7 +581,14 @@ function indexPage(active) {
             ${sidebar(active)}
 
             <main id="main" class="main glass-host" tabindex="-1" data-glass="main">
-                <button class="sound" type="button" aria-pressed="true" aria-label="Turn sound effects off">
+                <a class="language" lang="${t('fa', 'en')}" hreflang="${t('fa', 'en')}" dir="ltr"
+                   href="${fa ? '' : '/fa'}${pathFor(active)}${project ? esc(project.Id) + '/' : ''}" aria-label="${t('تغییر زبان به فارسی', 'Switch to English')}">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4" ry="9.5" /><path d="M2.5 12h19" />
+                    </svg>
+                    ${t('FA', 'EN')}
+                </a>
+                <button class="sound" type="button" aria-pressed="true" aria-label="${t('Turn sound effects off', 'قطع صدا')}">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <path d="M10.2 6a.7.7 0 0 1 1.1-.6l5.8 3.8H20a.8.8 0 0 1 .8.8v4a.8.8 0 0 1-.8.8h-2.9l-5.8 3.8a.7.7 0 0 1-1.1-.6z" />
                         <path class="sound__wave" d="M7.6 9.2a4 4 0 0 0 0 5.6" />
@@ -529,7 +599,7 @@ function indexPage(active) {
 
                 ${pageHome(active === 'home')}
                 ${pageProfile(active === 'profile')}
-                ${pageProjects(active === 'projects')}
+                ${pageProjects(active === 'projects', project)}
                 ${pageContact(active === 'contact')}
             </main>
         </div>
@@ -537,7 +607,7 @@ function indexPage(active) {
 </div>
 
 <div class="toast" role="status" aria-live="polite"></div>`;
-  return document_(titleFor(active), owner.Pitch, body);
+  return document_(body, active, project?.Id);
 }
 
 function notFoundPage() {
@@ -548,27 +618,34 @@ function notFoundPage() {
 <main class="error-page">
     <div class="error-card glass-host" data-glass="card">
         <p class="error-card__code">404</p>
-        <h1 class="error-card__title">This page drifted away</h1>
+        <h1 class="error-card__title">${t('This page drifted away', 'صفحه پیدا نشد')}</h1>
         <p class="error-card__text">
-            The page you were looking for doesn’t exist or has moved.
+            ${t('The page you were looking for doesn’t exist or has moved.', 'صفحه‌ای که دنبال آن هستید وجود ندارد یا جابه‌جا شده است.')}
         </p>
-        <a class="btn btn--primary btn--md" href="/"><span>Back to Home</span></a>
+        <a class="btn btn--primary btn--md" href="${prefix}/"><span>${t('Back to Home', 'بازگشت به خانه')}</span></a>
     </div>
 </main>`;
-  return document_('Page not found', '', body);
+  return document_(body);
 }
 
-/* ----- write ---------------------------------------------------------------------------------------------------- */
-rmSync(outDir, { recursive: true, force: true });
-cpSync(publicDir, outDir, { recursive: true });
+function publish(section, project) {
+  const path = prefix + pathFor(section) + (project ? project.Id + '/' : '');
+  urls.push(origin + path);
+  write(path.slice(1) + 'index.html', indexPage(section, project));
+}
+for (const section of SECTIONS) publish(section);
+for (const project of projects) {
+  if (!/^[a-z0-9-]+$/.test(project.Id)) throw Error('Invalid project slug: ' + project.Id);
+  publish('projects', project);
+}
+write(fa ? 'fa/404.html' : '404.html', notFoundPage());
+}
 
-const write = (file, html) => {
-  const target = resolve(outDir, file);
-  mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, html);
-};
-
-for (const section of SECTIONS) write(section === 'home' ? 'index.html' : `${section}/index.html`, indexPage(section));
-write('404.html', notFoundPage());
-
-console.log(`Built ${SECTIONS.length} pages and 404.html into dist/`);
+write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n');
+write('sitemap.xml', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...urls.map(url => '  <url><loc>' + esc(url) + '</loc></url>'),
+  '</urlset>', '',
+].join('\n'));
+console.log('Built ' + urls.length + ' localized pages, 404 pages, robots.txt and sitemap.xml.');

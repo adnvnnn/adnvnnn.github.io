@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - name: Build the pages from site.json
         run: node build/build.mjs
+      - name: Verify localized pages and search metadata
+        run: node build/check-seo.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

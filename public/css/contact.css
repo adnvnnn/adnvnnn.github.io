@@ -104,7 +104,7 @@ a.info__value:hover {
 
 .info__row > .copy,
 .info__status {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* A detail that is not filled in yet: dashed outline instead of the fill, grey badge, muted text, copy button off.
@@ -254,19 +254,19 @@ a.info__value:hover {
   }
 
   .card--info {
-    left: calc(78 * var(--u));
+    inset-inline-start: calc(78 * var(--u));
     width: calc(431 * var(--u));
   }
 
   .card--form {
     display: block;
-    left: calc(557 * var(--u));
+    inset-inline-start: calc(557 * var(--u));
     width: calc(682 * var(--u));
   }
 
   .card--info .card__title {
     position: absolute;
-    left: calc(29 * var(--u));
+    inset-inline-start: calc(29 * var(--u));
     top: calc(40 * var(--u));
     font-size: var(--fs-25);
     white-space: nowrap;
@@ -274,7 +274,7 @@ a.info__value:hover {
 
   .card--info .card__lead {
     position: absolute;
-    left: calc(29 * var(--u));
+    inset-inline-start: calc(29 * var(--u));
     top: calc(74 * var(--u));
     width: calc(380 * var(--u));
     margin: 0;
@@ -283,7 +283,7 @@ a.info__value:hover {
 
   .info {
     position: absolute;
-    left: calc(21 * var(--u));
+    inset-inline-start: calc(21 * var(--u));
     top: calc(144 * var(--u));
     width: calc(374 * var(--u));
     gap: calc(22.52 * var(--u));
@@ -325,18 +325,18 @@ a.info__value:hover {
   }
 
   .info__row > .copy {
-    margin-right: calc(23.4 * var(--u));
+    margin-inline-end: calc(23.4 * var(--u));
   }
 
   .info__status {
     gap: calc(2.8 * var(--u));
-    margin-right: calc(13.2 * var(--u));
+    margin-inline-end: calc(13.2 * var(--u));
     font-size: calc(12.5865 * var(--u));
   }
 
   .follow {
     position: absolute;
-    left: calc(78 * var(--u));
+    inset-inline-start: calc(78 * var(--u));
     top: calc(471 * var(--u));
     width: calc(260 * var(--u));
     margin: 0;
@@ -353,7 +353,7 @@ a.info__value:hover {
 
   .card--form .card__title {
     position: absolute;
-    left: calc(46 * var(--u));
+    inset-inline-start: calc(46 * var(--u));
     top: calc(43 * var(--u));
     font-size: var(--fs-22);
     white-space: nowrap;
@@ -361,7 +361,7 @@ a.info__value:hover {
 
   .card--form .field {
     position: absolute;
-    left: calc(32 * var(--u));
+    inset-inline-start: calc(32 * var(--u));
     width: calc(598 * var(--u));
   }
 
@@ -376,13 +376,13 @@ a.info__value:hover {
 
   .card--form .btn--send {
     position: absolute;
-    left: calc(40 * var(--u));
+    inset-inline-start: calc(40 * var(--u));
     top: calc(523 * var(--u));
   }
 
   .form__status {
     position: absolute;
-    left: calc(40 * var(--u));
+    inset-inline-start: calc(40 * var(--u));
     top: calc(574 * var(--u));
     width: calc(598 * var(--u));
     font-size: var(--fs-14);

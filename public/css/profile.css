@@ -271,7 +271,7 @@
 
   .page--profile .hero {
     display: block;
-    left: calc(94 * var(--u));
+    inset-inline-start: calc(94 * var(--u));
     top: calc(118 * var(--u));
     width: calc(1180 * var(--u));
     height: calc(357 * var(--u));
@@ -290,7 +290,7 @@
 
   .hero__last {
     font-size: calc(36 * var(--u));
-    margin-left: calc(6 * var(--u));
+    margin-inline-start: calc(6 * var(--u));
   }
 
   .hero--profile .hero__role {
@@ -310,7 +310,7 @@
   }
 
   .page--profile .hero__portrait {
-    left: calc(764 * var(--u));
+    inset-inline-start: calc(764 * var(--u));
     right: auto;
     top: calc(-49 * var(--u));
     bottom: auto;
@@ -319,14 +319,14 @@
   }
 
   .label--skills {
-    left: calc(94 * var(--u));
+    inset-inline-start: calc(94 * var(--u));
     top: calc(502 * var(--u));
     margin: 0;
   }
 
   .tray {
     position: absolute;
-    left: calc(94 * var(--u));
+    inset-inline-start: calc(94 * var(--u));
     top: calc(546 * var(--u));
     width: calc(1180 * var(--u));
     height: calc(193 * var(--u));

@@ -1,6 +1,6 @@
 // Contact page: copy-to-clipboard buttons and the message form.
 
-import { qs, qsa, toast } from './util.js';
+import { t, qs, qsa, toast } from './util.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -24,7 +24,7 @@ function initCopy() {
   for (const button of qsa('.copy[data-copy]')) {
     button.addEventListener('click', async () => {
       const ok = await copyText(button.dataset.copy);
-      toast(ok ? 'Copied to clipboard' : 'Could not copy — select the text instead', { error: !ok });
+      toast(ok ? t('Copied to clipboard', 'کپی شد') : t('Could not copy — select the text instead', 'کپی نشد. متن را دستی انتخاب کنید.'), { error: !ok });
       if (!ok) return;
       button.classList.add('is-copied');
       const icon = qs('use', button);
@@ -51,10 +51,10 @@ function initForm() {
   };
 
   const rules = {
-    name: (value) => (value.trim() ? '' : 'Please tell me your name.'),
-    email: (value) => (EMAIL.test(value.trim()) ? '' : 'Please enter a valid e-mail address.'),
-    subject: (value) => (value.trim() ? '' : 'Please add a short subject.'),
-    message: (value) => (value.trim().length >= 10 ? '' : 'Please write at least a few words.'),
+    name: (value) => (value.trim() ? '' : t('Please tell me your name.', 'لطفاً نامتان را بنویسید.')),
+    email: (value) => (EMAIL.test(value.trim()) ? '' : t('Please enter a valid e-mail address.', 'لطفاً ایمیل معتبری وارد کنید.')),
+    subject: (value) => (value.trim() ? '' : t('Please add a short subject.', 'موضوع پیام را بنویسید.')),
+    message: (value) => (value.trim().length >= 10 ? '' : t('Please write at least a few words.', 'حداقل ۱۰ نویسه بنویسید.')),
   };
 
   function setError(name, message) {
@@ -117,27 +117,27 @@ function initForm() {
 
       if (response.ok) {
         form.reset();
-        say('Thank you! Your message is on its way.');
-        toast('Message sent');
+        say(t('Thank you! Your message is on its way.', 'ممنون! پیامتان ارسال شد.'));
+        toast(t('Message sent', 'پیام ارسال شد'));
       } else if (response.status === 400) {
         const { errors = {} } = await response.json().catch(() => ({}));
         for (const [name, message] of Object.entries(errors)) if (fields[name]) setError(name, message);
-        say('Please check the highlighted fields.', { error: true });
+        say(t('Please check the highlighted fields.', 'موارد مشخص‌شده را بررسی کنید.'), { error: true });
       } else if (response.status === 429) {
-        say('Too many attempts — please try again in a minute.', { error: true });
+        say(t('Too many attempts — please try again in a minute.', 'تعداد درخواست‌ها زیاد است. یک دقیقه دیگر دوباره تلاش کنید.'), { error: true });
       } else if ([404, 405, 501].includes(response.status)) {
         // No server to deliver the message (a static host answers 404 or 405, an app without a mail account 501):
         // hand it to the visitor's mail app instead.
         const mailto = `mailto:${qs('.info__value[href^="mailto:"]')?.textContent.trim() ?? ''}` +
           `?subject=${encodeURIComponent(payload.subject)}` +
           `&body=${encodeURIComponent(`${payload.message}\n\n— ${payload.name} (${payload.email})`)}`;
-        say('Opening your mail app…');
+        say(t('Opening your mail app…', 'در حال باز کردن برنامهٔ ایمیل…'));
         location.href = mailto;
       } else {
-        say('Something went wrong. Please try again later.', { error: true });
+        say(t('Something went wrong. Please try again later.', 'خطایی رخ داد. بعداً دوباره تلاش کنید.'), { error: true });
       }
     } catch {
-      say('You seem to be offline. Please try again later.', { error: true });
+      say(t('You seem to be offline. Please try again later.', 'اتصال اینترنت را بررسی و دوباره تلاش کنید.'), { error: true });
     } finally {
       submit.disabled = false;
       submit.classList.remove('is-sending');

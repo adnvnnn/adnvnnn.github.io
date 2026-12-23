@@ -1,5 +1,7 @@
 // Small DOM helpers shared by every module.
 
+export const t = (en, fa) => document.documentElement.lang === 'fa' ? fa : en;
+
 export const qs = (selector, root = document) => root.querySelector(selector);
 export const qsa = (selector, root = document) => [...root.querySelectorAll(selector)];
 

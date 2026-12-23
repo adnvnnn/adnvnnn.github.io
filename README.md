@@ -1,15 +1,16 @@
 ﻿# Adnan's portfolio
 
-A static portfolio site: Home, Profile, Projects and Contact pages. The content lives in one file, `site.json`, and a small script turns it into plain HTML pages. No framework, no server.
+A static portfolio in English and Persian. The build generates Home, Profile, Projects, Contact and an individual page for each project in both languages.
 
 Design: a glass window floating over a photo of a quiet room, rebuilt from a Figma file.
 
 ## Edit the content
 
-Everything you read on the site is in [`site.json`](site.json):
+Edit the shared data and English content in [`site.json`](site.json). Keep the Persian skill descriptions and project summaries in [`build/fa.mjs`](build/fa.mjs) in sync.
 
 | Section | What it holds |
 | --- | --- |
+| `SiteUrl` | Production origin used in canonical URLs, language links, social previews, structured data and the sitemap |
 | `Owner` | name, role, status, pitch, bio, resume path, `ShowPhoto` (false hides the portrait) |
 | `Contact` | subtitle, intro, e-mail, phone, location, availability. A detail left empty shows as a dimmed "Not available yet" row |
 | `Social` | links and the pages that show them (`Show`: `home`, `contact`; empty means all) |
@@ -24,10 +25,17 @@ Needs Node 18 or newer (no packages to install):
 
 ```bash
 node build/build.mjs
+node build/check-seo.mjs
 python -m http.server 8000 --directory dist
 ```
 
 Then open http://localhost:8000. The pages are written to `dist/` (not committed).
+
+## Search and sharing
+
+Project IDs are permanent URL slugs under `/projects/<id>/` and `/fa/projects/<id>/`. Use lowercase letters, digits and hyphens. The first screenshot is the project preview. General pages use `public/assets/share-en.jpg` and `public/assets/share-fa.jpg`.
+
+The build writes `robots.txt` and `sitemap.xml` at the site root. The Pages workflow checks each page before deployment. After publishing, submit the production sitemap in Google Search Console for the verified site.
 
 ## Structure
 

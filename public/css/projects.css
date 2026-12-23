@@ -321,20 +321,20 @@
   }
 
   .label--featured {
-    left: calc(104 * var(--u));
+    inset-inline-start: calc(104 * var(--u));
     top: calc(146 * var(--u));
     font-size: var(--fs-18);
   }
 
   .label--all {
-    left: calc(104 * var(--u));
+    inset-inline-start: calc(104 * var(--u));
     top: calc(514 * var(--u));
     font-size: var(--fs-18);
   }
 
   .featured {
     position: absolute;
-    left: calc(97 * var(--u));
+    inset-inline-start: calc(97 * var(--u));
     top: calc(185 * var(--u));
     display: block;
     width: calc(1142 * var(--u));
@@ -345,7 +345,7 @@
 
   .featured__info {
     position: absolute;
-    left: calc(43 * var(--u));
+    inset-inline-start: calc(43 * var(--u));
     top: calc(40 * var(--u));
     bottom: calc(34 * var(--u));
     display: flex;
@@ -392,7 +392,7 @@
 
   .featured__media {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     top: 0;
     width: calc(529 * var(--u));
     height: calc(297 * var(--u));
@@ -412,7 +412,7 @@
      project are not rendered, and a shorter row would otherwise leave a gap at its right. */
   .plist-head .chips {
     position: absolute;
-    right: calc(46 * var(--u));
+    inset-inline-end: calc(46 * var(--u));
     top: calc(510 * var(--u));
   }
 

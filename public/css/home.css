@@ -332,7 +332,7 @@
 
   .hero__text {
     position: absolute;
-    left: calc(63 * var(--u));
+    inset-inline-start: calc(63 * var(--u));
     top: calc(28 * var(--u));
   }
 
@@ -363,7 +363,7 @@
   }
 
   .page--home .hero {
-    left: calc(94 * var(--u));
+    inset-inline-start: calc(94 * var(--u));
     top: calc(118 * var(--u));
     width: calc(1180 * var(--u));
     height: calc(178 * var(--u));
@@ -377,7 +377,7 @@
   }
 
   .page--home .hero__portrait {
-    left: calc(903 * var(--u));
+    inset-inline-start: calc(903 * var(--u));
     top: calc(-39 * var(--u));
     bottom: auto;
     width: calc(187 * var(--u));
@@ -386,7 +386,7 @@
 
   .home-row {
     position: absolute;
-    left: calc(94 * var(--u));
+    inset-inline-start: calc(94 * var(--u));
     top: calc(325 * var(--u));
     display: flex;
     width: calc(1180 * var(--u));
@@ -409,11 +409,11 @@
   }
 
   .home-row .btn--primary {
-    margin-left: calc(21 * var(--u));
+    margin-inline-start: calc(21 * var(--u));
   }
 
   .home-row .btn--glass {
-    margin-left: calc(13 * var(--u));
+    margin-inline-start: calc(13 * var(--u));
   }
 
   .home-skills {
@@ -421,13 +421,13 @@
   }
 
   .page--home .label {
-    left: calc(94 * var(--u));
+    inset-inline-start: calc(94 * var(--u));
     top: calc(453 * var(--u));
   }
 
   .bars {
     position: absolute;
-    left: calc(94 * var(--u));
+    inset-inline-start: calc(94 * var(--u));
     top: calc(496 * var(--u));
     width: calc(327 * var(--u));
     gap: calc(20 * var(--u));
@@ -464,7 +464,7 @@
 
   .latest {
     position: absolute;
-    left: calc(462 * var(--u));
+    inset-inline-start: calc(462 * var(--u));
     top: calc(453 * var(--u));
     width: calc(613 * var(--u));
     height: calc(284 * var(--u));
@@ -474,7 +474,7 @@
   }
 
   .latest__title {
-    left: calc(37 * var(--u));
+    inset-inline-start: calc(37 * var(--u));
     bottom: calc(26 * var(--u));
     gap: calc(6 * var(--u));
     font-size: var(--fs-35);
@@ -487,7 +487,7 @@
 
   .page--home .socials {
     position: absolute;
-    left: calc(1149 * var(--u));
+    inset-inline-start: calc(1149 * var(--u));
     top: calc(453 * var(--u));
     flex-direction: column;
     gap: calc(37 * var(--u));

@@ -5,7 +5,7 @@
 // deliberately quiet, start only after the first user gesture (browser autoplay policy) and
 // the preference is remembered.
 
-import { qs, safeStorage, prefersReducedMotion, nextFrame } from './util.js';
+import { t, qs, safeStorage, prefersReducedMotion, nextFrame } from './util.js';
 
 const storage = safeStorage();
 const KEY = 'portfolio.sound';
@@ -67,7 +67,7 @@ export function initSound() {
 
   const reflect = () => {
     button.setAttribute('aria-pressed', String(enabled));
-    button.setAttribute('aria-label', enabled ? 'Turn sound effects off' : 'Turn sound effects on');
+    button.setAttribute('aria-label', enabled ? t('Turn sound effects off', 'قطع صدا') : t('Turn sound effects on', 'پخش صدا'));
   };
   reflect();
   // The saved state shows instantly; only later toggles animate the speaker (.sound.is-ready).
