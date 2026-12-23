@@ -92,15 +92,11 @@
 /* clear lenses: no frost, the background is only bent */
 [data-glass="tile"]    { --tint: rgb(255 255 255 / 0.3); --under-tint: var(--tray-tint, transparent); --blur: 0px;  --rim: 0.65; --rim-angle: 315deg; }
 
-/* The main panel changes tint with the page (Home/Profile are warmer than Projects/Contact). */
-.app {
-  --main-tint: rgb(83 84 83 / 0.31);
-  transition: --main-tint 0.6s var(--ease-out);
-}
+/* The main panel keeps one tint on every page. */
 
-.app[data-page="projects"],
-.app[data-page="contact"] {
+.app {
   --main-tint: rgb(115 124 130 / 0.31);
+  transition: --main-tint 0.6s var(--ease-out);
 }
 
 /* ----- fallback when backdrop-filter is unavailable ----------------------- */
