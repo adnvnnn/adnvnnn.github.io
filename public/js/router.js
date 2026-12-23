@@ -121,7 +121,6 @@ export function initRouter({ onNavigate } = {}) {
     }
     updateHead(page, project);
     if (page === 'projects') {
-      qs('#projects-title').textContent = projects.find(item => item.id === project)?.title ?? config.sections.projects.label;
       document.dispatchEvent(new CustomEvent('portfolio:select-project', { detail: { id: project } }));
       if (previous === page) document.dispatchEvent(new CustomEvent('portfolio:page-shown'));
     }

@@ -128,8 +128,7 @@
     "All",
     "Web",
     "Mobile",
-    "Windows",
-    "API"
+    "Windows"
   ],
   "Clients": {
     "tsma": { "Name": "TSMA", "Url": "https://tsma-co.ir/", "Icon": "/assets/img/clients/tsma.png" },
@@ -386,82 +385,6 @@
         "/assets/img/projects/tsma-panel/09.webp"
       ],
       "Period": "Apr 2024 – Nov 2026",
-      "LiveUrl": "",
-      "SourceUrl": ""
-    },
-    {
-      "Id": "beta-games-api",
-      "Title": "BETA Games API",
-      "Categories": [
-        "API"
-      ],
-      "Summary": "A REST API for the BETA Games platform, with phone number sign-up and sign-in using SMS verification codes, JWT authentication, user management and an app version check.",
-      "Tags": [
-        ".NET 6",
-        "Web API",
-        "Clean architecture",
-        "MediatR",
-        "EF",
-        "SQL Server",
-        "JWT"
-      ],
-      "Cover": "/assets/img/projects/beta-games-api/cover.webp",
-      "Images": [
-        "/assets/img/projects/beta-games-api/01.webp",
-        "/assets/img/projects/beta-games-api/02.webp",
-        "/assets/img/projects/beta-games-api/03.webp"
-      ],
-      "Period": "Mar 2024 – Apr 2024",
-      "LiveUrl": "",
-      "SourceUrl": ""
-    },
-    {
-      "Id": "mechanic-api",
-      "Title": "Mechanic API",
-      "Categories": [
-        "API"
-      ],
-      "Summary": "A REST API for managing tools and their categories, with JWT-protected endpoints for listing, adding, editing and deleting, and an ASP.NET MVC client that consumes it.",
-      "Tags": [
-        ".NET 6",
-        "Web API",
-        "MVC",
-        "Clean architecture",
-        "MediatR",
-        "SQL Server",
-        "JWT"
-      ],
-      "Cover": "/assets/img/projects/mechanic-api/cover.webp",
-      "Images": [
-        "/assets/img/projects/mechanic-api/01.webp",
-        "/assets/img/projects/mechanic-api/02.webp",
-        "/assets/img/projects/mechanic-api/03.webp"
-      ],
-      "Period": "Feb 2024 – Mar 2024",
-      "LiveUrl": "",
-      "SourceUrl": ""
-    },
-    {
-      "Id": "vms",
-      "Title": "VMS",
-      "Categories": [
-        "Windows"
-      ],
-      "Summary": "A Windows desktop app for managing a camera-based parking system, with cameras and gates, car plates, tariffs, users and roles, and event reports.",
-      "Tags": [
-        ".NET Framework",
-        "WinForms",
-        "DevExpress",
-        "EF",
-        "SQL Server"
-      ],
-      "Cover": "/assets/img/projects/vms/cover.webp",
-      "Images": [
-        "/assets/img/projects/vms/01.webp",
-        "/assets/img/projects/vms/02.webp",
-        "/assets/img/projects/vms/03.webp"
-      ],
-      "Period": "Aug 2023 – Nov 2023",
       "LiveUrl": "",
       "SourceUrl": ""
     }

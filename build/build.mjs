@@ -403,7 +403,7 @@ function pageProjects(active, project) {
             </ul>
             <div class="featured__actions">
                 ${projectAction('live', 'primary', featured.LiveUrl, t('Visit Website', 'دیدن سایت'))}
-                ${projectAction('source', 'white', featured.SourceUrl, t('source code', 'کد منبع') + ' ' + icon('github', 'btn__icon'))}
+                ${projectAction('source', 'white', featured.SourceUrl, t('source code', 'سورس کد') + ' ' + icon('github', 'btn__icon'))}
             </div>
         </div>
 
@@ -449,7 +449,7 @@ function pageProjects(active, project) {
 
   return `<section class="page page--projects" id="page-projects" data-page="projects" aria-labelledby="projects-title"${hiddenAttrs(active)}>
 
-    <h1 class="page__title" id="projects-title">${esc(project?.Title ?? config.sections.projects.label)}</h1>
+    <h1 class="page__title" id="projects-title">${esc(config.sections.projects.label)}</h1>
     <p class="page__sub">${t('Web applications, online stores, REST APIs and Windows software', 'وب‌اپلیکیشن‌ها، فروشگاه‌های آنلاین، سرویس‌های REST و نرم‌افزارهای ویندوز')}</p>
 ${featuredBlock}
     <div class="plist-head">
