@@ -266,7 +266,7 @@ function pageHome(active) {
                 </ul>
             </div>` : ''}
         </div>
-        <a class="btn btn--primary btn--xl" href="${prefix}/contact/" data-page="contact"><span>${t('Hire Me', 'همکاری با من')}</span></a>
+        <a class="btn btn--primary btn--xl" href="${prefix}/contact/" data-page="contact"><span>${t('Hire Me', 'همکاری')}</span></a>
         <a class="btn btn--glass btn--xl glass-host" data-glass="button" href="${prefix}/projects/" data-page="projects"><span>${t('Projects', 'پروژه‌ها')}</span></a>
     </div>
 

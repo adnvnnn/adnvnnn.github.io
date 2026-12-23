@@ -5,14 +5,14 @@
     "LastName": "Abdolahzadeh",
     "Role": "Full-Stack Developer",
     "Status": "Ready for freelancing",
-    "Pitch": "I look for problems and build solutions for them.",
-    "Bio": "I look for problems and build solutions for them. I mostly work on web development and software architecture, and I care about clean code and a good user experience.",
+    "Pitch": "I turn problems into working code.",
+    "Bio": "I mostly work on web development and software architecture, and I care about clean code and a good user experience.",
     "ResumeUrl": "/assets/resume.pdf",
     "ShowPhoto": true
   },
   "Contact": {
-    "Subtitle": "work with me to reach beyond a solution for your problem",
-    "Intro": "Have a project in mind? I'd love to hear from you.",
+    "Subtitle": "Got a project in mind? Let's talk about it.",
+    "Intro": "Fill the form or email me directly; I reply quickly.",
     "Email": "Adnan.abdolahzadeh@gmail.com",
     "Phone": "",
     "Location": "",

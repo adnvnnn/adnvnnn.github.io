@@ -31,13 +31,13 @@ const formatMonth = new Intl.DateTimeFormat('fa-IR', { calendar: 'gregory', mont
 
 export function persian(site) {
   const Status = 'آماده همکاری پروژه‌ای';
-  const Pitch = 'مشکل‌ها را پیدا می‌کنم و حلشان می‌کنم.';
+  const Pitch = 'مشکلات را با کد حل می‌کنم.';
   return {
     ...site,
     Owner: { ...site.Owner, FirstName: 'عدنان', LastName: 'عبداله زاده', Role: 'توسعه‌دهنده فول‌استک', Status, Pitch,
-      Bio: Pitch + ' بیشتر روی توسعه وب و معماری نرم‌افزار کار می‌کنم. کد تمیز و تجربه کاربری خوب برایم مهم است.' },
-    Contact: { ...site.Contact, Subtitle: 'بیایید با هم مشکلتان را حل کنیم.',
-      Intro: 'پروژه‌ای در ذهن دارید؟ دوست دارم درباره‌اش بشنوم.', Availability: Status, AvailabilityBadge: 'آماده همکاری' },
+      Bio: 'بیشتر روی توسعه وب و معماری نرم‌افزار کار می‌کنم؛ کد تمیز و تجربه کاربری خوب برایم مهم است.' },
+    Contact: { ...site.Contact, Subtitle: 'پروژه‌ای در ذهن دارید؟ بیایید درباره‌اش حرف بزنیم.',
+      Intro: 'فرم را پر کنید یا مستقیم ایمیل بزنید؛ زود جواب می‌دهم.', Availability: Status, AvailabilityBadge: 'آماده همکاری' },
     Skills: site.Skills.map(skill => {
       const [Name, Description] = skills[skill.Name] ?? [skill.Name, skill.Description];
       return { ...skill, Name, Description };
