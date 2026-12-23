@@ -69,7 +69,7 @@ export function createCarousel(root) {
 
   function restart() {
     stop();
-    if (!visible || hovered || prefersReducedMotion() || slides().length < 2) return;
+    if (document.hidden || !visible || hovered || prefersReducedMotion() || slides().length < 2) return;
     timer = setInterval(() => goTo(index + 1), 6000);
   }
 
@@ -120,6 +120,7 @@ export function createCarousel(root) {
   });
   root.addEventListener('pointerenter', () => ((hovered = true), stop()));
   root.addEventListener('pointerleave', () => ((hovered = false), restart()));
+  document.addEventListener('visibilitychange', () => root.matches(':focus-within') ? stop() : restart());
   root.addEventListener('focusin', stop);
   root.addEventListener('focusout', restart);
 

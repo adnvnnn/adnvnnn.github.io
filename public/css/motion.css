@@ -8,7 +8,7 @@
 
 @property --grow {
   syntax: "<number>";
-  inherits: true;
+  inherits: false;
   initial-value: 1;
 }
 
@@ -24,7 +24,15 @@
 }
 
 .page.is-entering {
+  animation: page-in 0.7s var(--ease-out) both;
+}
+
+.page--home.is-entering {
   animation: page-in 0.7s var(--ease-out) both, grow-in 1.4s var(--spring-soft) 0.2s both;
+}
+
+.page.is-entering .liquid__level {
+  animation: liquid-rise 1.4s var(--spring-soft) 0.2s both;
 }
 
 .page.is-leaving {
@@ -75,13 +83,16 @@
   }
 }
 
+@keyframes liquid-rise {
+  from { --grow: 0; }
+  to { --grow: 1; }
+}
+
 @keyframes grow-in {
   from {
-    --grow: 0;
     --bar-grow: 0;
   }
   to {
-    --grow: 1;
     --bar-grow: 1;
   }
 }
@@ -125,7 +136,15 @@
    (a bit quicker) and the liquid and the bars still fill. */
 @media (hover: none), (max-width: 1099px) {
   .page.is-entering {
+    animation: page-in 0.4s var(--ease-out) both;
+  }
+
+  .page--home.is-entering {
     animation: page-in 0.4s var(--ease-out) both, grow-in 1s var(--spring-soft) 0.1s both;
+  }
+
+  .page.is-entering .liquid__level {
+    animation: liquid-rise 1s var(--spring-soft) 0.1s both;
   }
 
   .page.is-entering > :not(.page__title):not(.page__sub) {
@@ -135,6 +154,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .page.is-entering,
+  .page.is-entering .liquid__level,
   .page.is-leaving,
   .page.is-entering > *,
   .liquid__wave,

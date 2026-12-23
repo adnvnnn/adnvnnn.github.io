@@ -62,12 +62,23 @@ function paintMap({ width, height, radius, pad, bevel, strength }) {
   new Uint32Array(px.buffer).fill(0xff808080); // little-endian RGBA: 128, 128, 128, 255
   const edge = Math.ceil(pad + bevel) + 1; // columns that can touch the bevel on the straight sides
 
+  let straightRow = -1;
   for (let y = 0; y < totalH; y++) {
     const cy = y + 0.5 - totalH / 2;
     const qy = Math.abs(cy) - (hh - r);
     if (qy > r) continue; // beyond the outline: nothing to bend
     // on the straight sides only the columns near either edge matter (unless the bevel is deeper than the corner radius)
     const straight = qy <= Math.min(0, r - bevel);
+    // Along the vertical sides displacement depends on x alone. Reuse
+    // the two edge strips and leave the neutral centre untouched.
+    if (straight && straightRow >= 0 && edge * 2 < totalW) {
+      const start = y * totalW * 4;
+      const right = (totalW - edge) * 4;
+      px.copyWithin(start, straightRow, straightRow + edge * 4);
+      px.copyWithin(start + right, straightRow + right, straightRow + totalW * 4);
+      continue;
+    }
+    if (straight) straightRow = y * totalW * 4;
 
     for (let x = 0; x < totalW; x++) {
       if (straight && x >= edge && x < totalW - edge) {
@@ -126,6 +137,11 @@ const CHANNELS = [
    ========================================================================================== */
 
 export function initGlass() {
+  // Touch layouts use CSS glass only. Install desktop observers once, if ever needed.
+  if (!desktopStage.matches) {
+    desktopStage.addEventListener('change', initGlass, { once: true });
+    return;
+  }
   const root = document.documentElement;
   const photo = qs('.bg');
   const lensAllowed = supportsLens();
@@ -279,7 +295,10 @@ export function initGlass() {
     sweepFilters();
   }
 
-  const refresh = debounce(refreshNow, 60);
+  const schedule = debounce(refreshNow, 60);
+  const refresh = () => {
+    if (active || desktopStage.matches) schedule();
+  };
 
   const resize = new ResizeObserver(refresh);
   resize.observe(document.body);

@@ -12,33 +12,36 @@ const LABELS = [
   ['.tile__name', [{ lines: 1, min: 12 }, { lines: 2, min: 10 }]],
 ];
 
-function fit(label, tries) {
-  label.style.fontSize = '';
-  const range = document.createRange();
-  range.selectNodeContents(label);
-
-  const room = () => {
-    const style = getComputedStyle(label);
-    return label.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-  };
-  const tooBig = (lines) =>
-    // a text node gives one client rect per line, which is more reliable than its height (taller than line-height)
-    range.getBoundingClientRect().width > room() + 0.5 || range.getClientRects().length > lines;
-
-  if (room() <= 0) return; // on a page that is not shown
-  const base = parseFloat(getComputedStyle(label).fontSize);
-
-  for (const { lines, min } of tries) {
-    // one line is forced with nowrap while it is tried; a wrapped name would otherwise count as "too big"
-    label.style.whiteSpace = lines === 1 ? 'nowrap' : '';
-    let size = base;
+// Measure a whole pass before writing any smaller sizes. This preserves the
+// half-pixel steps while sharing each layout across all overflowing labels.
+function fitBatch(items) {
+  let pending = items.map(({ label, tries }) => {
     label.style.fontSize = '';
-    // measured after every step (not worked out from one measurement): a flex box can change width with the font
-    while (tooBig(lines) && size > min) {
-      size = Math.max(min, size - 0.5);
-      label.style.fontSize = `${size}px`;
+    label.style.whiteSpace = 'nowrap';
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    return { label, range, tries, attempt: 0 };
+  });
+  while (pending.length) {
+    pending = pending.filter(item => {
+      const { label, range, tries, attempt } = item;
+      const style = getComputedStyle(label);
+      const room = label.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (room <= 0) return false;
+      const { lines, min } = tries[attempt];
+      if (range.getBoundingClientRect().width <= room + 0.5 && range.getClientRects().length <= lines) return false;
+      const size = parseFloat(item.next || style.fontSize);
+      if (size > min) {
+        item.next = Math.max(min, size - 0.5) + 'px';
+        return true;
+      }
+      item.next = '';
+      return ++item.attempt < tries.length;
+    });
+    for (const { label, next, tries, attempt } of pending) {
+      label.style.whiteSpace = tries[attempt].lines === 1 ? 'nowrap' : '';
+      label.style.fontSize = next;
     }
-    if (!tooBig(lines)) return;
   }
 }
 
@@ -52,12 +55,14 @@ export function initFitLabels() {
   const byBox = new Map(items.map((item) => [item.label.parentElement, item]));
 
   function fitChanged(list) {
+    const changed = [];
     for (const item of list) {
       const width = item.label.parentElement.clientWidth;
       if (width === item.width) continue;
-      fit(item.label, item.tries);
+      if (width > 0) changed.push(item);
       item.width = width;
     }
+    fitBatch(changed);
   }
 
   // the box changes size with the window (and from hidden to shown when its page opens)
