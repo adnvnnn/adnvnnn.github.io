@@ -130,28 +130,28 @@ const config = {
       title: fullName + t(' | Full-Stack .NET Developer', ' | توسعه‌دهنده فول‌استک .NET'),
       description: t(
         'Explore ' + fullName + '’s portfolio of ASP.NET Core applications, online stores, REST APIs and Windows software. Available for freelance development.',
-        'نمونه‌کارهای ' + fullName + ' در توسعه وب با .NET، فروشگاه اینترنتی، طراحی API و نرم‌افزار ویندوز را ببینید و برای همکاری پروژه‌ای تماس بگیرید.'),
+        'نمونه‌کارهای ' + fullName + ' را ببینید: وب‌سایت با .NET، فروشگاه اینترنتی، طراحی API و نرم‌افزار ویندوز. برای همکاری هم پیام بدهید.'),
     },
     profile: {
       type: 'ProfilePage', label: t('Profile', 'درباره من'),
       title: t('About ', 'درباره ') + fullName + t(' | Skills & Resume', ' | مهارت‌ها و رزومه'),
       description: t(
         'Get to know ' + fullName + ' and his approach to software architecture, clean code and web development with ASP.NET Core, Blazor and SQL Server.',
-        'با ' + fullName + '، رویکرد او به معماری نرم‌افزار و کدنویسی و مهارت‌هایش در توسعه وب با ASP.NET Core، Blazor و SQL Server آشنا شوید.'),
+        'با ' + fullName + ' آشنا شوید: مهارت‌هایش در توسعه وب با ASP.NET Core، Blazor و SQL Server و نگاهش به معماری نرم‌افزار و کدنویسی.'),
     },
     projects: {
       type: 'CollectionPage', label: t('Projects', 'پروژه‌ها'),
       title: t('Web, API & Windows Projects | ', 'نمونه‌کارهای وب، API و ویندوز | ') + fullName,
       description: t(
         'Browse projects by ' + fullName + ', from e-commerce and hiring portals to developer tools and REST APIs. View screenshots and the technologies behind each build.',
-        'پروژه‌های ' + fullName + ' را از فروشگاه آنلاین و سامانه استخدام تا ابزارهای توسعه و API، همراه با تصاویر و فناوری‌های هر پروژه بررسی کنید.'),
+        'پروژه‌های ' + fullName + ' را ببینید؛ از فروشگاه آنلاین و سامانه استخدام تا ابزارهای توسعه و API، همراه با تصویر و فناوری‌های هر پروژه.'),
     },
     contact: {
       type: 'ContactPage', label: t('Contact', 'تماس'),
       title: t('Contact ', 'تماس با ') + fullName + t(' | Freelance Development', ' | همکاری پروژه‌ای'),
       description: t(
         'Contact ' + fullName + ' about freelance web development, .NET applications and software architecture. Share your project by email or use the contact form.',
-        'برای سفارش پروژه وب، توسعه نرم‌افزار .NET یا مشاوره معماری نرم‌افزار، با ' + fullName + ' از طریق ایمیل یا فرم تماس در ارتباط باشید.'),
+        'برای سفارش پروژه وب، نرم‌افزار .NET یا مشاوره معماری، از طریق ایمیل یا فرم تماس با ' + fullName + ' در ارتباط باشید.'),
     },
   },
 };
@@ -203,7 +203,7 @@ function sidebar(active) {
         </ul>
     </nav>
 
-    <p class="sidebar__copy">Copyright © ${new Date().getFullYear()} - ${esc(fullName)}</p>
+    <p class="sidebar__copy">Copyright © ${new Date().getFullYear()} - ${esc(english.Owner.FirstName)} ${esc(english.Owner.LastName)}</p>
 </aside>`;
 }
 
@@ -402,7 +402,7 @@ function pageProjects(active, project) {
                 <li class="tag">${esc(tag)}</li>`).join('')}
             </ul>
             <div class="featured__actions">
-                ${projectAction('live', 'primary', featured.LiveUrl, t('Visit Website', 'مشاهده سایت'))}
+                ${projectAction('live', 'primary', featured.LiveUrl, t('Visit Website', 'دیدن سایت'))}
                 ${projectAction('source', 'white', featured.SourceUrl, t('source code', 'کد منبع') + ' ' + icon('github', 'btn__icon'))}
             </div>
         </div>
@@ -480,7 +480,7 @@ function pageContact(active) {
     .map(([iconName, label, value, prefix, copyLabel]) => {
       const filled = value.trim() !== '';
       const shown = !filled
-        ? `<span class="info__value">${t('Not available yet', 'در دسترس نیست')}</span>`
+        ? `<span class="info__value">${t('Not available yet', 'هنوز ثبت نشده')}</span>`
         : prefix
           ? `<a class="info__value" href="${prefix}${esc(value)}">${esc(value)}</a>`
           : `<span class="info__value">${esc(value)}</span>`;
@@ -531,7 +531,7 @@ function pageContact(active) {
 
         <div class="field">
             <label class="field__label" for="cf-name">${t('Your Name', 'نام شما')}</label>
-            <input class="field__input" id="cf-name" name="name" type="text" placeholder="${t('Write Your Name', 'نامتان را بنویسید')}" autocomplete="name" maxlength="100" required />
+            <input class="field__input" id="cf-name" name="name" type="text" placeholder="${t('Write Your Name', 'اسمتان را بنویسید')}" autocomplete="name" maxlength="100" required />
             <p class="field__error" id="cf-name-error" hidden></p>
         </div>
         <div class="field">

@@ -152,12 +152,13 @@ export function createCarousel(root) {
           ),
         ),
       );
-      // Keep the current position. If the new gallery is shorter, snap to its last slide.
-      const shorter = index >= urls.length;
-      if (shorter) track.style.transition = 'none';
+      // A new gallery starts from its first slide, without sliding across from the old position.
+      const moved = index !== 0;
+      index = 0;
+      if (moved) track.style.transition = 'none';
       rebuildDots();
       paint();
-      if (shorter) {
+      if (moved) {
         void track.offsetWidth;
         track.style.removeProperty('transition');
       }

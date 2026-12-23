@@ -51,10 +51,10 @@ function initForm() {
   };
 
   const rules = {
-    name: (value) => (value.trim() ? '' : t('Please tell me your name.', 'لطفاً نامتان را بنویسید.')),
-    email: (value) => (EMAIL.test(value.trim()) ? '' : t('Please enter a valid e-mail address.', 'لطفاً ایمیل معتبری وارد کنید.')),
+    name: (value) => (value.trim() ? '' : t('Please tell me your name.', 'اسمتان را بنویسید.')),
+    email: (value) => (EMAIL.test(value.trim()) ? '' : t('Please enter a valid e-mail address.', 'ایمیل معتبری وارد کنید.')),
     subject: (value) => (value.trim() ? '' : t('Please add a short subject.', 'موضوع پیام را بنویسید.')),
-    message: (value) => (value.trim().length >= 10 ? '' : t('Please write at least a few words.', 'حداقل ۱۰ نویسه بنویسید.')),
+    message: (value) => (value.trim().length >= 10 ? '' : t('Please write at least a few words.', 'کمی بیشتر بنویسید؛ حداقل ۱۰ حرف.')),
   };
 
   function setError(name, message) {
