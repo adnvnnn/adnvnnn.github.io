@@ -10,7 +10,7 @@ export function metadata(config, projects, page, id) {
   const title = project ? project.title + ' | ' + name : sections[page].title;
   const description = project?.summary || sections[page].description;
   const image = project ? new URL(project.images[0], origin).href : origin + '/assets/share-' + lang + '.jpg';
-  const alt = project ? (fa ? 'تصویر پروژهٔ ' : 'Screenshot of ') + project.title : name + ' · ' + role;
+  const alt = project ? (fa ? 'تصویر پروژه ' : 'Screenshot of ') + project.title : name + ' · ' + role;
   const person = {
     '@type': 'Person', '@id': origin + '/#person', name, jobTitle: role,
     url: origin + (fa ? '/fa/' : '/') + 'profile/', sameAs: profiles,

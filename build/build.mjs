@@ -127,31 +127,31 @@ const config = {
   sections: {
     home: {
       type: 'WebPage', label: t('Home', 'خانه'),
-      title: fullName + t(' | Full-Stack .NET Developer', ' | توسعه‌دهندهٔ فول‌استک دات‌نت'),
+      title: fullName + t(' | Full-Stack .NET Developer', ' | توسعه‌دهنده فول‌استک .NET'),
       description: t(
         'Explore ' + fullName + '’s portfolio of ASP.NET Core applications, online stores, REST APIs and Windows software. Available for freelance development.',
-        'نمونه‌کارهای ' + fullName + ' در توسعهٔ وب با دات‌نت، فروشگاه اینترنتی، طراحی API و نرم‌افزار ویندوز را ببینید و برای همکاری پروژه‌ای تماس بگیرید.'),
+        'نمونه‌کارهای ' + fullName + ' در توسعه وب با .NET، فروشگاه اینترنتی، طراحی API و نرم‌افزار ویندوز را ببینید و برای همکاری پروژه‌ای تماس بگیرید.'),
     },
     profile: {
-      type: 'ProfilePage', label: t('Profile', 'دربارهٔ من'),
-      title: t('About ', 'دربارهٔ ') + fullName + t(' | Skills & Resume', ' | مهارت‌ها و رزومه'),
+      type: 'ProfilePage', label: t('Profile', 'درباره من'),
+      title: t('About ', 'درباره ') + fullName + t(' | Skills & Resume', ' | مهارت‌ها و رزومه'),
       description: t(
         'Get to know ' + fullName + ' and his approach to software architecture, clean code and web development with ASP.NET Core, Blazor and SQL Server.',
-        'با ' + fullName + '، رویکرد او به معماری نرم‌افزار و کدنویسی و مهارت‌هایش در توسعهٔ وب با ASP.NET Core، Blazor و SQL Server آشنا شوید.'),
+        'با ' + fullName + '، رویکرد او به معماری نرم‌افزار و کدنویسی و مهارت‌هایش در توسعه وب با ASP.NET Core، Blazor و SQL Server آشنا شوید.'),
     },
     projects: {
       type: 'CollectionPage', label: t('Projects', 'پروژه‌ها'),
       title: t('Web, API & Windows Projects | ', 'نمونه‌کارهای وب، API و ویندوز | ') + fullName,
       description: t(
         'Browse projects by ' + fullName + ', from e-commerce and hiring portals to developer tools and REST APIs. View screenshots and the technologies behind each build.',
-        'پروژه‌های ' + fullName + ' را از فروشگاه آنلاین و سامانهٔ استخدام تا ابزارهای توسعه و API، همراه با تصاویر و فناوری‌های هر پروژه بررسی کنید.'),
+        'پروژه‌های ' + fullName + ' را از فروشگاه آنلاین و سامانه استخدام تا ابزارهای توسعه و API، همراه با تصاویر و فناوری‌های هر پروژه بررسی کنید.'),
     },
     contact: {
       type: 'ContactPage', label: t('Contact', 'تماس'),
       title: t('Contact ', 'تماس با ') + fullName + t(' | Freelance Development', ' | همکاری پروژه‌ای'),
       description: t(
         'Contact ' + fullName + ' about freelance web development, .NET applications and software architecture. Share your project by email or use the contact form.',
-        'برای سفارش پروژهٔ وب، توسعهٔ نرم‌افزار دات‌نت یا مشاورهٔ معماری نرم‌افزار، با ' + fullName + ' از طریق ایمیل یا فرم تماس در ارتباط باشید.'),
+        'برای سفارش پروژه وب، توسعه نرم‌افزار .NET یا مشاوره معماری نرم‌افزار، با ' + fullName + ' از طریق ایمیل یا فرم تماس در ارتباط باشید.'),
     },
   },
 };
@@ -176,7 +176,7 @@ const hiddenAttrs = (active) => (active ? '' : ' hidden="hidden" inert="inert"')
 function sidebar(active) {
   const items = [
     ['home', '/', t('Home', 'خانه'), 'home'],
-    ['profile', '/profile/', t('Profile', 'دربارهٔ من'), 'user'],
+    ['profile', '/profile/', t('Profile', 'درباره من'), 'user'],
     ['projects', '/projects/', t('projects', 'پروژه‌ها'), 'grid'],
     ['contact', '/contact/', t('Contact', 'تماس'), 'call'],
   ];
@@ -203,7 +203,7 @@ function sidebar(active) {
         </ul>
     </nav>
 
-    <p class="sidebar__copy">${t('Copyright', 'حق نشر')} © ${new Date().getFullYear()} - ${esc(fullName)}</p>
+    <p class="sidebar__copy">Copyright © ${new Date().getFullYear()} - ${esc(fullName)}</p>
 </aside>`;
 }
 
@@ -281,7 +281,7 @@ ${
     <a class="latest" href="${prefix}/projects/${esc(latest.Id)}/" data-page="projects" data-project="${esc(latest.Id)}">
         <img class="latest__img" src="${v(latest.Cover)}"
              alt="${esc(latest.Title)}" width="1406" height="889" loading="${active ? 'eager' : 'lazy'}" decoding="async" />
-        <span class="latest__title">${t('My Latest Project', 'آخرین پروژهٔ من')} ${icon('fire', 'latest__fire')}</span>
+        <span class="latest__title">${t('My Latest Project', 'آخرین پروژه من')} ${icon('fire', 'latest__fire')}</span>
     </a>
 `
     : ''
@@ -317,7 +317,7 @@ function pageProfile(active) {
 
   return `<section class="page page--profile" id="page-profile" data-page="profile" aria-labelledby="profile-title"${hiddenAttrs(active)}>
 
-    <h1 class="page__title" id="profile-title">${t('Profile', 'دربارهٔ من')}</h1>
+    <h1 class="page__title" id="profile-title">${t('Profile', 'درباره من')}</h1>
 
     <div class="hero hero--profile glass-host${owner.ShowPhoto ? '' : ' hero--no-photo'}" data-glass="card">
         <div class="hero__text">
@@ -386,7 +386,7 @@ function pageProjects(active, project) {
 
   const featuredBlock = featured
     ? `
-    <h2 class="label label--featured">${t('Featured Project', 'پروژهٔ منتخب')}</h2>
+    <h2 class="label label--featured">${t('Featured Project', 'پروژه منتخب')}</h2>
 
     <article class="featured glass-host" data-glass="card" data-featured="${esc(featured.Id)}">
         <div class="featured__info">
@@ -402,7 +402,7 @@ function pageProjects(active, project) {
                 <li class="tag">${esc(tag)}</li>`).join('')}
             </ul>
             <div class="featured__actions">
-                ${projectAction('live', 'primary', featured.LiveUrl, t('Visit Website', 'مشاهدهٔ سایت'))}
+                ${projectAction('live', 'primary', featured.LiveUrl, t('Visit Website', 'مشاهده سایت'))}
                 ${projectAction('source', 'white', featured.SourceUrl, t('source code', 'کد منبع') + ' ' + icon('github', 'btn__icon'))}
             </div>
         </div>
@@ -453,7 +453,7 @@ function pageProjects(active, project) {
     <p class="page__sub">${t('Web applications, online stores, REST APIs and Windows software', 'وب‌اپلیکیشن‌ها، فروشگاه‌های آنلاین، سرویس‌های REST و نرم‌افزارهای ویندوز')}</p>
 ${featuredBlock}
     <div class="plist-head">
-        <h2 class="label label--all">${t('All Projects', 'همهٔ پروژه‌ها')}</h2>
+        <h2 class="label label--all">${t('All Projects', 'همه پروژه‌ها')}</h2>
         <div class="chips" role="group" aria-label="${t('Filter projects', 'فیلتر پروژه‌ها')}">${chips}
         </div>
     </div>

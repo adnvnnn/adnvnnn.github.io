@@ -131,7 +131,7 @@ function initForm() {
         const mailto = `mailto:${qs('.info__value[href^="mailto:"]')?.textContent.trim() ?? ''}` +
           `?subject=${encodeURIComponent(payload.subject)}` +
           `&body=${encodeURIComponent(`${payload.message}\n\n— ${payload.name} (${payload.email})`)}`;
-        say(t('Opening your mail app…', 'در حال باز کردن برنامهٔ ایمیل…'));
+        say(t('Opening your mail app…', 'در حال باز کردن برنامه ایمیل…'));
         location.href = mailto;
       } else {
         say(t('Something went wrong. Please try again later.', 'خطایی رخ داد. بعداً دوباره تلاش کنید.'), { error: true });

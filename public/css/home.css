@@ -5,6 +5,9 @@
 /* ----- hero card ----------------------------------------------------------- */
 .hero {
   position: relative;
+  /* Clip sideways overflow from the portrait card, but keep the vertical overflow so the
+     portrait can still rise above the card. */
+  overflow-x: clip;
   border-radius: 28px;
 }
 

@@ -43,6 +43,9 @@
   .language { --offset: 62px; font-size: 13px; padding-inline: .65em; }
 }
 
+/* Home hero keeps the normal RTL layout in Persian; the portrait is flipped so it still looks toward the text. */
+[dir="rtl"] .page--home .hero--home .hero__portrait { transform: scaleX(-1); }
+
 html[dir="rtl"] body * { letter-spacing: normal; }
 [dir="rtl"] :is(.hero__bio, .featured__text, .tile__desc, .page__sub, .card__lead, .pitch) { line-height: 1.6; }
 [dir="rtl"] .page--home .hero:not(:has(img)) .hero__text { max-width: none; }
