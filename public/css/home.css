@@ -41,7 +41,7 @@
 .hero__portrait {
   position: absolute;
   z-index: 1;
-  inset-inline-end: 6px;
+  inset-inline-end: 16px;
   bottom: 0;
   width: 46%;
   max-width: 200px;
@@ -251,7 +251,7 @@
   }
 
   .hero__portrait {
-    inset-inline-end: 24px;
+    inset-inline-end: 32px;
     width: 38%;
   }
 
