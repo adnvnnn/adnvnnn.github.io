@@ -6,12 +6,6 @@
    to fade their tint/blur, and leaf content below reads it as opacity.
    ========================================================================== */
 
-@property --grow {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-
 @property --bar-grow {
   syntax: "<number>";
   inherits: true;
@@ -84,8 +78,7 @@
 }
 
 @keyframes liquid-rise {
-  from { --grow: 0; }
-  to { --grow: 1; }
+  from { transform: translateY(154px); }
 }
 
 @keyframes grow-in {
@@ -158,7 +151,6 @@
   .page.is-leaving,
   .page.is-entering > *,
   .liquid__wave,
-  .liquid__fill,
   .featured.is-swapping .featured__info,
   .featured.is-swapping .carousel__track,
   .plist__item.is-entering {

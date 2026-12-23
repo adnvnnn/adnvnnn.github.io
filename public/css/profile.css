@@ -177,18 +177,9 @@
   top: 57.8%;
 }
 
-/* The "liquid": an inline SVG whose top edge is a wave that drifts forever (markup: _PageProfile.cshtml).
-   It is drawn in Figma pixels (viewBox 156 × 154 = one tile), so it scales with the tile.
-
-     .liquid__level  rises to --level percent (--grow lifts it while the page enters)
-     .liquid__wave   clips everything inside it to the wave. It slides left by exactly one wave
-                     period per loop and the wave repeats every period, so the last frame is the
-                     first one again: no jump, however long it runs.
-     .liquid__fill   the green gradient. It is slid back by the same distance on the same clock,
-                     so the colours stay put while the wave moves across them. */
+/* All tiles share one animated clipping path in the same 156 by 154 coordinate
+   system. The gradient stays fixed while the path travels exactly one period. */
 .tile__liquid {
-  --wave-w: 202.8px;  /* one period of the wave path (130% of a tile) */
-  --wave-t: 7s;       /* time to drift one period */
   position: absolute;
   z-index: 2;
   inset: 0;
@@ -197,15 +188,11 @@
 }
 
 .liquid__level {
-  transform: translateY(calc((1 - var(--level, 0) / 100 * var(--grow, 1)) * 154px));
+  transform: translateY(calc((1 - var(--level, 0) / 100) * 154px));
 }
 
 .liquid__wave {
-  animation: liquid-drift var(--wave-t) linear infinite;
-}
-
-.liquid__fill {
-  animation: liquid-hold var(--wave-t) linear infinite;
+  animation: liquid-drift 7s linear infinite;
 }
 
 .liquid__from {
@@ -218,13 +205,7 @@
 
 @keyframes liquid-drift {
   to {
-    transform: translateX(calc(var(--wave-w) * -1));
-  }
-}
-
-@keyframes liquid-hold {
-  to {
-    transform: translateX(var(--wave-w));
+    transform: translateX(-202.8px);
   }
 }
 

@@ -23,7 +23,6 @@
 
   /* animation progress; plain defaults so browsers without @property still render glass */
   --appear: 1;
-  --grow: 1;
   --bar-grow: 1;
 
   /* One Figma pixel. The artboard is 1926 × 872; on desktop the whole stage scales

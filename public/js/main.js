@@ -16,10 +16,10 @@ import { prefersReducedMotion, qs, qsa, toast } from './util.js';
 // so neighbouring waves stay in phase even after a long horizontal scroll.
 function manageLoops() {
   if (!Element.prototype.getAnimations || !window.IntersectionObserver) return;
-  const loops = new Set(['liquid-drift', 'liquid-hold', 'dot-pulse', 'hire-spin']);
+  const loops = new Set(['liquid-drift', 'dot-pulse', 'hire-spin']);
   const suspended = new Map();
   const nearby = new Set();
-  const targets = qsa('.tile__liquid, .dot, .btn--xl.btn--primary');
+  const targets = qsa('.page--profile .tray, .dot, .btn--xl.btn--primary');
 
   function sync(target) {
     if (document.hidden || !nearby.has(target)) {
@@ -40,7 +40,7 @@ function manageLoops() {
     suspended.delete(target);
   }
 
-  // Give fast swipes a head start, including inside the clipped skill tray.
+  // Resume the shared wave just before the tray comes into view.
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting) nearby.add(target);

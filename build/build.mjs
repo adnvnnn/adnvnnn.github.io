@@ -199,24 +199,13 @@ function pageProfile(active) {
     : `<button class="btn btn--primary btn--md" type="button" data-toast="The resume file hasn’t been added yet."><span>Download Resume</span></button>`;
 
   const tiles = skills
-    .map((skill, i) => {
+    .map((skill) => {
       const hasTip = skill.Description.trim() !== '';
       return `
                 <li class="${hasTip ? 'tile tile--info glass-host' : 'tile glass-host'}" data-glass="tile" style="--level:${skill.Level}"${hasTip ? ' tabindex="0"' : ''}>
                     <svg class="tile__liquid" viewBox="0 0 156 154" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <defs>
-                            <linearGradient id="liquid-fill-${i}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="156" y2="0">
-                                <stop class="liquid__from" offset="0.0265" />
-                                <stop class="liquid__to" offset="1" />
-                            </linearGradient>
-                            <clipPath id="liquid-wave-${i}">
-                                <path d="M0 12Q50.7 0 101.4 12T202.8 12T304.2 12T405.6 12V200H0Z" />
-                            </clipPath>
-                        </defs>
                         <g class="liquid__level">
-                            <g class="liquid__wave" clip-path="url(#liquid-wave-${i})">
-                                <rect class="liquid__fill" width="156" height="200" fill="url(#liquid-fill-${i})" />
-                            </g>
+                            <rect width="156" height="200" fill="url(#liquid-fill)" clip-path="url(#liquid-wave)" />
                         </g>
                     </svg>
                     <span class="tile__name">${esc(skill.Name)}</span>
@@ -252,6 +241,17 @@ function pageProfile(active) {
 
     <div class="tray glass-host" data-glass="tray">
         <button class="tray__nav tray__nav--prev" type="button" aria-label="Scroll skills left" disabled>${icon('chevron-left')}</button>
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+            <defs>
+                <linearGradient id="liquid-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="156" y2="0">
+                    <stop class="liquid__from" offset="0.0265" />
+                    <stop class="liquid__to" offset="1" />
+                </linearGradient>
+                <clipPath id="liquid-wave">
+                    <path class="liquid__wave" d="M0 12Q50.7 0 101.4 12T202.8 12T304.2 12T405.6 12V200H0Z" />
+                </clipPath>
+            </defs>
+        </svg>
         <ul class="tiles">${tiles}
         </ul>
         <button class="tray__nav tray__nav--next" type="button" aria-label="Scroll skills right" disabled>${icon('chevron-right')}</button>
