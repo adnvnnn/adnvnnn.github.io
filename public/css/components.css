@@ -743,11 +743,11 @@
   object-fit: contain;
 }
 
-:is(.home-clients a, .client-link):is(:hover, :focus-visible) {
+.client-link:is(:hover, :focus-visible) {
   z-index: 1;
 }
 
-:is(.home-clients a, .client-link) img {
+.client-link img {
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 25%));
   object-fit: contain;
   opacity: .8;
@@ -774,19 +774,19 @@
   opacity: 0;
 }
 
-:is(.home-clients a, .client-link):is(:hover, :focus-visible) img {
+.client-link:is(:hover, :focus-visible) img {
   opacity: 1;
   transform: translateY(-1px) scale(1.16);
   filter: drop-shadow(0 0 4px rgb(186 255 191 / 75%));
 }
 
-:is(.home-clients a, .client-link):is(:hover, :focus-visible) .client-tip {
+.client-link:is(:hover, :focus-visible) .client-tip {
   opacity: 1;
   transform: translate(-50%, 0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.home-clients a, .client-link) :is(img, .client-tip) {
+  .client-link :is(img, .client-tip) {
     transition: opacity .18s, transform .18s, filter .18s;
   }
 }

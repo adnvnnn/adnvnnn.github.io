@@ -97,17 +97,10 @@
 }
 
 .home-clients {
-  --client-size: 19px;
+  --client-size: 28px;
   display: flex;
   align-items: center;
-  gap: 7px;
   font-size: 13px;
-}
-
-.home-clients h2 {
-  font-size: inherit;
-  font-weight: 500;
-  color: var(--text-dim);
 }
 
 .home-clients ul {
@@ -118,18 +111,43 @@
   margin: 0;
 }
 
+.home-clients li + li {
+  margin-inline-start: calc(-.3 * var(--client-size));
+}
+
 .home-clients a {
   position: relative;
   display: grid;
   place-items: center;
-  width: calc(var(--client-size) + 10px);
-  height: 28px;
+  width: var(--client-size);
+  height: var(--client-size);
   border-radius: 50%;
+  background: #59606c;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3), 0 2px 10px rgb(0 0 0 / 0.16);
+  transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.home-clients a:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.38), 0 4px 14px rgb(0 0 0 / 0.24);
 }
 
 .home-clients img {
-  width: var(--client-size);
-  height: var(--client-size);
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+
+.home-clients a:is(:hover, :focus-visible) .client-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-clients .client-tip {
+    transition: opacity 0.18s, transform 0.25s var(--ease-out);
+  }
 }
 
 .home-skills {
@@ -457,16 +475,8 @@
   }
 
   .home-clients {
-    --client-size: calc(26 * var(--u));
+    --client-size: clamp(24px, calc(38 * var(--u)), 36px);
     font-size: var(--fs-15);
-    gap: calc(10 * var(--u));
-    padding-inline-start: calc(22 * var(--u));
-    border-inline-start: 1px solid rgb(255 255 255 / 22%);
-  }
-
-  .home-clients a {
-    width: calc(39 * var(--u));
-    height: calc(36 * var(--u));
   }
 
   .home-skills {

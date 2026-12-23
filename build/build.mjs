@@ -258,8 +258,7 @@ function pageHome(active) {
         <div class="pitch glass-host" data-glass="pill">
             <p>${esc(owner.Pitch)}</p>
             ${clientIcons.length ? `<div class="home-clients">
-                <h2 id="clients-title">${t('Clients', 'همکاری‌ها')}</h2>
-                <ul aria-labelledby="clients-title">
+                <ul aria-label="${t('Clients', 'همکاری‌ها')}">
                     ${clientIcons.map(client => `<li><a href="${esc(client.url)}" target="_blank" rel="noopener noreferrer">
                         <img src="${esc(client.icon)}" alt="${esc(client.name)}">
                         <bdi class="client-tip" aria-hidden="true">${esc(client.name)}</bdi>
