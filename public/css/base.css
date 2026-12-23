@@ -6,12 +6,12 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
   background: #2f3239;
 }
 
@@ -48,6 +48,21 @@ textarea {
   font: inherit;
   color: inherit;
   letter-spacing: inherit;
+}
+
+:where(a, button, [role="button"], input:is([type="button"], [type="submit"], [type="reset"])) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where(a, button, [role="button"], input):focus:not(:focus-visible) {
+  outline: none;
+}
+
+button,
+input:is([type="button"], [type="submit"], [type="reset"]) {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 button {
