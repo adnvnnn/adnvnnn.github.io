@@ -65,6 +65,8 @@ html[dir="rtl"] body * { letter-spacing: normal; }
   [dir="rtl"] .sidebar { border-radius: 0 calc(60 * var(--u)) calc(60 * var(--u)) 0; }
   [dir="rtl"] :is(.main, .featured__media) { border-radius: calc(60 * var(--u)) 0 0 calc(60 * var(--u)); }
   [dir="rtl"] .featured__media { right: auto; left: 0; }
+  /* Mirror the profile portrait: text sits on the right, the portrait on the left. */
+  [dir="rtl"] .page--profile .hero__portrait { inset-inline-start: auto; inset-inline-end: calc(60 * var(--u)); }
   [dir="rtl"] .nav__pill::before { left: auto; right: 0; transform: translateY(-50%) scaleX(-1); }
   [dir="rtl"] .pitch { padding-inline: calc(30 * var(--u)); }
   [dir="rtl"] .home-row .btn--xl { font-size: calc(29 * var(--u)); padding: 0; }
