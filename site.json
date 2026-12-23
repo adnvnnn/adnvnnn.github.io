@@ -131,6 +131,10 @@
     "Windows",
     "API"
   ],
+  "Clients": {
+    "tsma": { "Name": "TSMA", "Url": "https://tsma-co.ir/", "Icon": "/assets/img/clients/tsma.png" },
+    "aae": { "Name": "Arka Altin Electronic", "NameFa": "آرکا آلتین الکترونیک", "Url": "https://aaelectronic.ir/", "Icon": "/assets/img/clients/aae.png" }
+  },
   "Projects": [
     {
       "Id": "prodkeeper",
@@ -159,6 +163,7 @@
     },
     {
       "Id": "tsma-client",
+      "Client": "tsma",
       "Title": "TSMA Client",
       "Categories": [
         "Web",
@@ -192,6 +197,7 @@
     },
     {
       "Id": "tsma-career",
+      "Client": "tsma",
       "Title": "TSMA Career",
       "Categories": [
         "Web",
@@ -288,6 +294,7 @@
     },
     {
       "Id": "aae",
+      "Client": "aae",
       "Title": "AAE",
       "Categories": [
         "Web"
@@ -318,6 +325,7 @@
     },
     {
       "Id": "tsma",
+      "Client": "tsma",
       "Title": "TSMA",
       "Categories": [
         "Web"
@@ -350,6 +358,7 @@
     },
     {
       "Id": "tsma-panel",
+      "Client": "tsma",
       "Title": "TSMA Panel",
       "Categories": [
         "Web"

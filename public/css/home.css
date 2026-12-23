@@ -61,7 +61,6 @@
   margin-top: 40px;
   min-height: 150px;
   padding: 22px 18px;
-  overflow: hidden;
 }
 
 .page--home .hero__text {
@@ -87,11 +86,50 @@
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  padding: 18px 22px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 16px 22px;
   border-radius: 26px;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.189;
+}
+
+.home-clients {
+  --client-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.home-clients h2 {
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.home-clients ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.home-clients a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--client-size) + 10px);
+  height: 28px;
+  border-radius: 50%;
+}
+
+.home-clients img {
+  width: var(--client-size);
+  height: var(--client-size);
 }
 
 .home-skills {
@@ -262,7 +300,7 @@
 
   .pitch {
     grid-column: auto;
-    padding: 22px 28px;
+    padding: 14px 24px;
     font-size: 16px;
     border-radius: 30px;
   }
@@ -355,8 +393,8 @@
   }
 
   .hero__portrait {
-    inset-inline-end: auto;
     right: auto;
+    inset-inline-end: auto;
     max-width: none;
   }
 
@@ -371,7 +409,6 @@
     height: calc(178 * var(--u));
     min-height: 0;
     margin: 0;
-    overflow: visible;
     padding: 0;
   }
 
@@ -401,7 +438,7 @@
     flex: none;
     width: calc(754 * var(--u));
     height: calc(87 * var(--u));
-    padding: 0 0 0 calc(30 * var(--u));
+    padding-inline: calc(30 * var(--u));
     border-radius: calc(35 * var(--u));
     font-size: var(--fs-18);
   }
@@ -417,6 +454,19 @@
 
   .home-row .btn--glass {
     margin-inline-start: calc(13 * var(--u));
+  }
+
+  .home-clients {
+    --client-size: calc(26 * var(--u));
+    font-size: var(--fs-15);
+    gap: calc(10 * var(--u));
+    padding-inline-start: calc(22 * var(--u));
+    border-inline-start: 1px solid rgb(255 255 255 / 22%);
+  }
+
+  .home-clients a {
+    width: calc(39 * var(--u));
+    height: calc(36 * var(--u));
   }
 
   .home-skills {

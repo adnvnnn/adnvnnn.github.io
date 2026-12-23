@@ -725,3 +725,68 @@
     height: calc(10 * var(--u));
   }
 }
+.client-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  color: inherit;
+  text-decoration: none;
+}
+
+.client-icon:empty::before { content: '↗'; }
+.client-icon { width: 1.65em; height: 1.65em; flex: none; }
+
+.client-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+:is(.home-clients a, .client-link):is(:hover, :focus-visible) {
+  z-index: 1;
+}
+
+:is(.home-clients a, .client-link) img {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 25%));
+  object-fit: contain;
+  opacity: .8;
+}
+
+.client-tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, 4px);
+  width: max-content;
+  max-width: 150px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  background: rgb(32 34 41 / 92%);
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+  white-space: normal;
+  line-height: 1.5;
+  font-weight: 500;
+  opacity: 0;
+}
+
+:is(.home-clients a, .client-link):is(:hover, :focus-visible) img {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.16);
+  filter: drop-shadow(0 0 4px rgb(186 255 191 / 75%));
+}
+
+:is(.home-clients a, .client-link):is(:hover, :focus-visible) .client-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.home-clients a, .client-link) :is(img, .client-tip) {
+    transition: opacity .18s, transform .18s, filter .18s;
+  }
+}

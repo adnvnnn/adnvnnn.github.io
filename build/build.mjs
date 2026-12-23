@@ -53,6 +53,30 @@ const contact = {
 const socials = (site.Social ?? []).map((link) => ({ Name: '', Icon: '', Url: '#', Show: [], ...link }));
 const skills = (site.Skills ?? []).map((skill) => ({ Name: '', Level: 0, Icon: '', Description: '', ...skill }));
 const filters = site.ProjectFilters ?? [];
+const clients = new Map(Object.entries(site.Clients ?? {}).map(([key, client]) =>
+  [key, {
+    name: fa && client.NameFa ? client.NameFa : client.Name,
+    url: client.Url,
+    icon: client.Icon || '',
+
+  }]));
+const clientKeys = new Set(site.Projects?.map(p => p.Client).filter(Boolean));
+for (const key of clientKeys) {
+  const client = clients.get(key);
+  if (!client?.name) throw new Error(`Unknown or unnamed client: ${key}`);
+  if (!/^https?:\/\//i.test(client.url) || !URL.canParse(client.url)) {
+    throw new Error(`Invalid Clients.${key}.Url: expected an HTTP(S) website`);
+  }
+}
+const clientIcons = [...clientKeys].map(key => clients.get(key)).filter(client => client.icon);
+function clientLink(client) {
+  const tag = client ? 'a' : 'span';
+  return `<${tag} class="client-link"${client ? attr('href', client.url) + ' target="_blank" rel="noopener noreferrer"' : ''}>
+    <span class="client-icon" aria-hidden="true">${client?.icon
+      ? `<img src="${esc(client.icon)}" alt="">` : ''}</span>
+    <bdi class="client-tip">${esc(client?.name ?? '')}</bdi>
+  </${tag}>`;
+}
 const projects = (site.Projects ?? []).map((project) => ({
   Id: '', Title: '', Summary: '', Categories: [], Tags: [], Cover: '', Images: [], Period: '', LiveUrl: '', SourceUrl: '', ...project,
 }));
@@ -231,7 +255,18 @@ function pageHome(active) {
     </div>
 
     <div class="home-row">
-        <p class="pitch glass-host" data-glass="pill"><span>${esc(owner.Pitch)}</span></p>
+        <div class="pitch glass-host" data-glass="pill">
+            <p>${esc(owner.Pitch)}</p>
+            ${clientIcons.length ? `<div class="home-clients">
+                <h2 id="clients-title">${t('Clients', 'همکاری‌ها')}</h2>
+                <ul aria-labelledby="clients-title">
+                    ${clientIcons.map(client => `<li><a href="${esc(client.url)}" target="_blank" rel="noopener noreferrer">
+                        <img src="${esc(client.icon)}" alt="${esc(client.name)}">
+                        <bdi class="client-tip" aria-hidden="true">${esc(client.name)}</bdi>
+                    </a></li>`).join('')}
+                </ul>
+            </div>` : ''}
+        </div>
         <a class="btn btn--primary btn--xl" href="${prefix}/contact/" data-page="contact"><span>${t('Hire Me', 'همکاری با من')}</span></a>
         <a class="btn btn--glass btn--xl glass-host" data-glass="button" href="${prefix}/projects/" data-page="projects"><span>${t('Projects', 'پروژه‌ها')}</span></a>
     </div>
@@ -330,6 +365,7 @@ const data = projects.map((p) => ({
   title: p.Title,
   summary: p.Summary,
   categories: p.Categories,
+    client: clients.get(p.Client) ?? null,
   tags: p.Tags,
   images: slides(p).map(v),
   period: p.Period,
@@ -356,7 +392,10 @@ function pageProjects(active, project) {
     <article class="featured glass-host" data-glass="card" data-featured="${esc(featured.Id)}">
         <div class="featured__info">
             <div class="featured__head">
-                <h3 class="featured__title">${esc(featured.Title)}</h3>
+                <div class="featured__identity">
+                    <h3 class="featured__title">${esc(featured.Title)}</h3>
+                    <span class="featured__client"${featured.Client ? '' : ' hidden'}>${clientLink(clients.get(featured.Client))}</span>
+                </div>
                 <span class="featured__period"${featured.Period ? '' : ' hidden'}>${esc(featured.Period)}</span>
             </div>
             <p class="featured__text">${esc(featured.Summary)}</p>

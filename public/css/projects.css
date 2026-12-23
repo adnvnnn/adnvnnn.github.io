@@ -34,6 +34,8 @@
 }
 
 .featured__info {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 12px;
   padding: 20px 20px 24px;
@@ -50,10 +52,23 @@
 .featured__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 4px 12px;
+  width: 100%;
 }
 
+.featured__identity {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-width: 0;
+}
+
+.featured__title {
+  overflow-wrap: anywhere;
+}
+
+.featured__client,
 .featured__period {
   color: var(--text-dim);
   font-size: 14px;
@@ -366,6 +381,11 @@
     font-size: var(--fs-30);
   }
 
+  .featured__head {
+    gap: calc(10 * var(--u));
+  }
+
+  .featured__client,
   .featured__period {
     font-size: var(--fs-16);
   }

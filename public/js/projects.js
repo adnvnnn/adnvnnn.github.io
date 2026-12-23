@@ -201,6 +201,18 @@ export function initProjects() {
 
     featured.dataset.featured = project.id;
     qs('.featured__title', featured).textContent = project.title;
+    const client = qs('.featured__client', featured);
+    setLink(qs('.client-link', client), project.client?.url);
+    qs('bdi', client).textContent = project.client?.name ?? '';
+    const badge = qs('.client-icon', client);
+    badge.replaceChildren();
+    if (project.client?.icon) {
+      const logo = new Image();
+      logo.alt = '';
+      logo.src = project.client.icon;
+      badge.replaceChildren(logo);
+    }
+    client.hidden = !project.client;
     const period = qs('.featured__period', featured);
     period.textContent = project.period;
     period.hidden = !project.period;
