@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#d6fcbb"/>
-      <stop offset="1" stop-color="#9ee79c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><title>Adnan | Terminal</title><defs>
+    <linearGradient id="mint" x1="10" y1="2" x2="46" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e4ffcb"></stop>
+      <stop offset=".55" stop-color="#bdfcbb"></stop>
+      <stop offset="1" stop-color="#83dfb0"></stop>
     </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="18" fill="#4a4d55"/>
-  <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
-  <path d="M32 14 17 50h8.2l3.1-8.2h7.4l3.1 8.2H47L32 14zm-1.6 22.3L32 31.6l1.6 4.7h-3.2z" fill="url(#g)"/>
-</svg>
+  </defs><rect x="1" y="1" width="62" height="62" rx="17" fill="url(#mint)" stroke="#21372d" stroke-width="2"></rect><path d="m16 20 13 12-13 12M35 44h13" fill="none" stroke="#1b3029" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path fill="#1b3029" d="M45 10C46.5 17 48 18.5 55 20 48 21.5 46.5 23 45 30 43.5 23 42 21.5 35 20 42 18.5 43.5 17 45 10Z"></path></svg>

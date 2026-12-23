@@ -483,7 +483,12 @@ function document_(title, description, body) {
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" href="${v('/favicon-96x96.png')}" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="${v('/favicon.svg')}" />
+    <link rel="shortcut icon" href="${v('/favicon.ico')}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="${v('/apple-touch-icon.png')}" />
+    <meta name="apple-mobile-web-app-title" content="${esc(owner.FirstName)}" />
+    <link rel="manifest" href="${v('/site.webmanifest')}" />
     <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
 ${css}
