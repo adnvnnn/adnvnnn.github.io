@@ -224,7 +224,7 @@ function pageHome(active) {
         </div>${
           owner.ShowPhoto
             ? `
-        <img class="hero__portrait" src="${v('/assets/img/portrait-side.webp')}"
+        <img class="hero__portrait" src="${v('/assets/img/portrait-side.png')}"
              alt="${t('Portrait of', 'تصویر')} ${esc(fullName)}" width="187" height="217" decoding="async" />`
             : ''
         }
@@ -297,7 +297,7 @@ function pageProfile(active) {
         </div>${
           owner.ShowPhoto
             ? `
-        <img class="hero__portrait" src="${v('/assets/img/portrait-front.webp')}"
+        <img class="hero__portrait" src="${v('/assets/img/portrait-front.png')}"
              alt="${t('Portrait of', 'تصویر')} ${esc(fullName)}" width="356" height="406" decoding="async" />`
             : ''
         }

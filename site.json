@@ -8,7 +8,7 @@
     "Pitch": "I look for problems and build solutions for them.",
     "Bio": "I look for problems and build solutions for them. I mostly work on web development and software architecture, and I care about clean code and a good user experience.",
     "ResumeUrl": "/assets/resume.pdf",
-    "ShowPhoto": false
+    "ShowPhoto": true
   },
   "Contact": {
     "Subtitle": "work with me to reach beyond a solution for your problem",
