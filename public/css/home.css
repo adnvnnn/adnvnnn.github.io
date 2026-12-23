@@ -41,7 +41,7 @@
 .hero__portrait {
   position: absolute;
   z-index: 1;
-  right: 6px;
+  inset-inline-end: 6px;
   bottom: 0;
   width: 46%;
   max-width: 200px;
@@ -61,6 +61,7 @@
   margin-top: 40px;
   min-height: 150px;
   padding: 22px 18px;
+  overflow: hidden;
 }
 
 .page--home .hero__text {
@@ -250,7 +251,7 @@
   }
 
   .hero__portrait {
-    right: 24px;
+    inset-inline-end: 24px;
     width: 38%;
   }
 
@@ -354,6 +355,7 @@
   }
 
   .hero__portrait {
+    inset-inline-end: auto;
     right: auto;
     max-width: none;
   }
@@ -369,6 +371,7 @@
     height: calc(178 * var(--u));
     min-height: 0;
     margin: 0;
+    overflow: visible;
     padding: 0;
   }
 
