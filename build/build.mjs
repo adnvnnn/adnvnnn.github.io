@@ -380,7 +380,7 @@ function pageProjects(active, project) {
 
   function projectAction(role, style, url, label) {
     const attrs = `class="btn btn--${style} btn--sm" data-role="${role}"`;
-    if (!hasLink(url)) return `<span ${attrs} aria-disabled="true"${role === 'live' ? ' hidden' : ''}>${label}</span>`;
+    if (!hasLink(url)) return `<span ${attrs} aria-disabled="true" hidden>${label}</span>`;
     return `<a ${attrs} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   }
 

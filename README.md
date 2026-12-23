@@ -15,7 +15,7 @@ Edit the shared data and English content in [`site.json`](site.json). Keep the P
 | `Contact` | subtitle, intro, e-mail, phone, location, availability. A detail left empty shows as a dimmed "Not available yet" row |
 | `Social` | links and the pages that show them (`Show`: `home`, `contact`; empty means all) |
 | `Skills` | name, level (0-100), icon, description (shown when the tile is hovered or focused). The top three by level appear on Home |
-| `ProjectFilters`, `Projects` | the filter chips (a chip with no project is not shown) and the project list. The first project is the featured one. An empty `SourceUrl` shows a disabled "source code" button |
+| `ProjectFilters`, `Projects` | the filter chips (a chip with no project is not shown) and the project list. The first project is the featured one. An empty `LiveUrl` or `SourceUrl` hides its button |
 
 Images are WebP under `public/assets/img/`, one folder per project (`public/assets/img/projects/<id>/`).
 

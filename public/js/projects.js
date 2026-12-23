@@ -12,7 +12,7 @@ function setLink(link, url) {
   if (ok) Object.assign(next, { href: url, target: '_blank', rel: 'noopener noreferrer' });
   else {
     next.setAttribute('aria-disabled', 'true');
-    next.hidden = link.dataset.role === 'live';
+    next.hidden = true;
   }
   next.append(...link.childNodes);
   link.replaceWith(next);
