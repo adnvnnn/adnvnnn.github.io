@@ -613,6 +613,8 @@ function indexPage(active, project) {
     <img src="${v('/assets/img/bg.webp')}" alt="" width="1926" height="872" decoding="async" fetchpriority="high" />
 </div>
 
+<a class="skip-link" href="#main">${t('Skip to content', 'رفتن به محتوا')}</a>
+
 <div class="stage">
     <div class="canvas">
         <div class="app" data-page="${active}">

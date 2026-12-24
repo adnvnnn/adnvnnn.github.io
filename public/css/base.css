@@ -122,6 +122,24 @@ svg {
 }
 
 /* ----- a11y helpers ------------------------------------------------------ */
+.skip-link {
+  position: fixed;
+  z-index: 200;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  color: var(--ink-btn);
+  background: var(--green-1);
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
 .hp {
   position: absolute !important;
   top: 0;
