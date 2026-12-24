@@ -122,22 +122,35 @@ svg {
 }
 
 /* ----- a11y helpers ------------------------------------------------------ */
+/* Visually hidden until keyboard focus. The hidden state uses a clipped 1px box, not a transform
+   off the top edge: iOS Safari rendered the translated link on screen. */
 .skip-link {
   position: fixed;
   z-index: 200;
   top: 12px;
   left: 12px;
-  padding: 10px 16px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   border-radius: 14px;
   color: var(--ink-btn);
   background: var(--green-1);
   font-weight: 600;
-  transform: translateY(-160%);
-  transition: transform 0.2s var(--ease-out);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .skip-link:focus-visible {
-  transform: none;
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  overflow: visible;
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .hp {
