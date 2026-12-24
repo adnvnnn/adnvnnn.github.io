@@ -190,10 +190,9 @@ export function initProjects() {
   let swapTimer = 0;
 
   // The blurred lower edge of every card is a second copy of its cover; reuse the <img>'s own URL.
-  // Logo covers sit on the CSS --media-bg, so they have no full-bleed image to blur.
   for (const card of cards) {
     const image = qs('.pcard__img', card);
-    if (image?.src && !image.classList.contains('is-logo')) card.style.setProperty('--cover', `url("${image.src}")`);
+    if (image?.src) card.style.setProperty('--cover', `url("${image.src}")`);
   }
 
   /* ----- featured project -------------------------------------------------------------- */

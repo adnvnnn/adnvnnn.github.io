@@ -237,22 +237,6 @@
   transition: transform 0.9s var(--ease-out);
 }
 
-/* Logo cover: the logo PNG sits directly on the CSS --logo-bg background (same colours as the
-   logo cover images), above the centre, with a soft CSS shadow. */
-.latest:has(.latest__img.is-logo) {
-  background: var(--logo-bg);
-}
-
-.latest__img.is-logo {
-  top: 14%;
-  left: 0;
-  width: 100%;
-  height: 46%;
-  padding: 0 18%;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 18px rgb(18 28 46 / 0.45));
-}
-
 .latest::after {
   content: "";
   position: absolute;
