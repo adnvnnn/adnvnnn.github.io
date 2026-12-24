@@ -166,10 +166,22 @@
   transition: transform 0.9s var(--ease-out);
 }
 
-/* Logo covers: the project logo PNG sits directly on the CSS --logo-bg background (same colours
-   as the logo cover images), slightly above the vertical centre, with a soft CSS shadow. */
+/* Logo covers: frosted glass. The card background is --logo-bg (the site's --media-bg under a
+   glass sheen) and a blurred copy of the logo itself tints the card with the logo's own colours.
+   The logo PNG sits on top, slightly above the vertical centre, with a soft CSS shadow. */
 .pcard:has(.pcard__img.is-logo) {
   background: var(--logo-bg);
+}
+
+.pcard__glow {
+  position: absolute;
+  inset: 6%;
+  z-index: 0;
+  background: var(--logo) center 37% / auto 52% no-repeat;
+  filter: blur(34px) saturate(1.7);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: transform 0.9s var(--ease-out);
 }
 
 .pcard__img.is-logo {

@@ -237,10 +237,21 @@
   transition: transform 0.9s var(--ease-out);
 }
 
-/* Logo cover: the logo PNG sits directly on the CSS --logo-bg background (same colours as the
-   logo cover images), above the centre, with a soft CSS shadow. */
+/* Logo cover: frosted glass, like the list cards. --logo-bg is the site's --media-bg under a glass
+   sheen; a blurred copy of the logo tints the card with the logo's own colours; the logo PNG sits
+   on top, above the centre, with a soft CSS shadow. */
 .latest:has(.latest__img.is-logo) {
   background: var(--logo-bg);
+}
+
+.latest__glow {
+  position: absolute;
+  inset: 0 10%;
+  background: var(--logo) center 32% / auto 68% no-repeat;
+  filter: blur(40px) saturate(1.7);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: transform 0.9s var(--ease-out);
 }
 
 .latest__img.is-logo {

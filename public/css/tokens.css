@@ -69,12 +69,12 @@
     radial-gradient(circle at 34% 78%, hsl(222 14% 62% / 0.55), hsl(222 14% 62% / 0) 36%),
     linear-gradient(160deg, hsl(216 14% 78%), hsl(222 12% 62%));
 
-  /* Logo cover background: the exact colours of the 2026-12-24 logo covers, now drawn in CSS.
-     Blue-grey hue 218: light #aeb9cb top-left to dark #394456 bottom-right (144deg), soft halo
-     #d1d8e6 behind the logo (centre x 50%, y 44%, where the logo sits). */
+  /* Logo cover background: frosted glass. The site's own --media-bg shows through a soft glass
+     sheen, and a blurred copy of each logo (--logo, set by build.mjs) tints its own card with its
+     own colours, so every card matches the site without repeating one flat gradient. */
   --logo-bg:
-    radial-gradient(48% 48% at 50% 44%, rgb(209 216 230 / 0.42) 0%, rgb(209 216 230 / 0.12) 55%, rgb(209 216 230 / 0) 100%),
-    linear-gradient(144deg, #aeb9cb 0%, #394456 100%);
+    linear-gradient(150deg, rgb(255 255 255 / 0.26) 0%, rgb(255 255 255 / 0) 48%),
+    var(--media-bg);
 
   /* ----- shadows (scaled with the artboard) ------------------------------ */
   --text-shadow: calc(-6.65434 * var(--u)) calc(3.32717 * var(--u)) calc(13.9741 * var(--u)) rgb(0 0 0 / 0.05);

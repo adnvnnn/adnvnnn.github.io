@@ -1,6 +1,5 @@
 const skills = {
   '.NET': ['.NET', 'فریمورک اصلی من ASP.NET Core، Razor Pages، Blazor و Entity Framework است.'],
-  Coding: ['Coding', 'ساده‌ترین راه را برای حل مسئله انتخاب می‌کنم و کدی می‌نویسم که بعداً راحت عوضش کنم.'],
   'Source Control': ['Source Control', 'هر روز با Git کار می‌کنم: برنچ می‌سازم و کامیت‌های کوچک می‌زنم تا بازبینی‌اش راحت باشد.'],
   Architecture: ['Architecture', 'با معماری تمیز و DDD کار می‌کنم تا هر بخش برنامه یک کار مشخص داشته باشد و تستش راحت باشد.'],
   'Self-Documenting Code': ['Self-Documenting Code', 'اسم‌های واضح و متدهای کوتاه می‌گذارم تا کد بدون کامنت اضافه هم خوانا باشد.'],

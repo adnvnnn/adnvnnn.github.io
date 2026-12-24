@@ -279,6 +279,7 @@ ${
   latest
     ? `
     <a class="latest" href="${prefix}/projects/${esc(latest.Id)}/" data-page="projects" data-project="${esc(latest.Id)}">
+        <span class="latest__glow" style="--logo:url('${v(latest.Cover)}')" aria-hidden="true"></span>
         <img class="latest__img is-logo" src="${v(latest.Cover)}"
              alt="${esc(latest.Title)}" width="1406" height="889" loading="${active ? 'eager' : 'lazy'}" decoding="async" />
         <span class="latest__title">${t('My Latest Project', 'آخرین پروژه من')} ${icon('fire', 'latest__fire')}</span>
@@ -438,6 +439,7 @@ function pageProjects(active, project) {
             <li class="plist__item" data-category="${esc(p.Categories.join('|'))}">
                 <a class="pcard${isFeatured ? ' is-selected' : ''}" href="${prefix}/projects/${esc(p.Id)}/" data-page="projects" data-project="${esc(p.Id)}"
                         aria-current="${project === p ? 'page' : 'false'}">
+                    <span class="pcard__glow" style="--logo:url('${v(p.Cover)}')" aria-hidden="true"></span>
                     <img class="pcard__img is-logo" src="${v(p.Cover)}" alt=""
                          loading="lazy" decoding="async" draggable="false" />
                     <span class="pcard__title">${esc(p.Title)}</span>

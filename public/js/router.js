@@ -132,8 +132,6 @@ export function initRouter({ onNavigate } = {}) {
       onNavigate?.(page, previous);
       await swap(previous, page);
       window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-      qs('h1', pages.get(page))?.setAttribute('tabindex', '-1');
-      qs('h1', pages.get(page))?.focus({ preventScroll: true });
     }
 
   }

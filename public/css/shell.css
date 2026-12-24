@@ -138,6 +138,11 @@
   align-items: center;
 }
 
+.page__title:focus,
+.page__title:focus-visible {
+  outline: none;
+}
+
 .page__sub {
   margin-bottom: 20px;
   font-size: 15px;

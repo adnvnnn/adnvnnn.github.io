@@ -52,6 +52,28 @@ html[dir="rtl"] body * { letter-spacing: normal; }
 [dir="rtl"] .home-row .btn--xl { font-size: clamp(16px, 4.8vw, 21px); padding-inline: 8px; }
 [dir="rtl"] :is(.hero__name, .label, .page__title, .card__title) { line-height: 1.2; }
 
+/* RTL contact, flowing layout: the Persian availability texts are longer than the English ones, so the status
+   wraps. Put it on its own line under the text, aligned to the text's start, instead of at the far end of the row. */
+@media (max-width: 1099px), (max-height: 479px) {
+  [dir="rtl"] .info__row:has(> .info__status) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 6px;
+  }
+
+  [dir="rtl"] .info__row:has(> .info__status) > .info__badge { align-self: start; }
+
+  [dir="rtl"] .info__row:has(> .info__status) > .info__status {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0;
+  }
+
+  [dir="rtl"] .info__row:has(> .info__status) > .info__text { align-self: center; }
+}
+
 /* Keep horizontal drag, slide transforms and their physical arrow controls in sync. */
 :is(.tiles, .plist__track, .carousel, .bar, .tag, .featured__title, a.info__value, #cf-email) { direction: ltr; }
 [dir="rtl"] :is(.tile__desc, .tile__name, .bar__name) { unicode-bidi: plaintext; }
