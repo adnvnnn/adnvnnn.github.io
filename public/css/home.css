@@ -5,9 +5,9 @@
 /* ----- hero card ----------------------------------------------------------- */
 .hero {
   position: relative;
-  /* Clip sideways overflow from the portrait card, but keep the vertical overflow so the
-     portrait can still rise above the card. */
-  overflow-x: clip;
+  /* No overflow clipping here: the portrait rises above the card (negative top / margin), and
+     WebKit (iOS Safari) clips BOTH axes for overflow-x: clip, which cut off the portrait's head.
+     Nothing overflows the card sideways, so the default visible is safe. */
   border-radius: 28px;
 }
 
