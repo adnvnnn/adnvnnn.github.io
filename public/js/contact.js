@@ -1,8 +1,12 @@
 // Contact page: copy-to-clipboard buttons and the message form.
 
-import { t, qs, qsa, toast } from './util.js';
+import { t, qs, qsa, el, toast } from './util.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+let mailtoTimer = 0;
+/** The mailto: hand-off waiting for an answer, or null. */
+let pendingMail = null;
 
 async function copyText(text) {
   try {
@@ -78,6 +82,7 @@ function initForm() {
   }
 
   function say(message, { error = false } = {}) {
+    pendingMail = null;
     status.textContent = message;
     status.classList.toggle('is-error', error);
     status.hidden = !message;
@@ -91,6 +96,7 @@ function initForm() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    clearTimeout(mailtoTimer);
     say('');
     const invalid = validate();
     if (invalid) {
@@ -128,11 +134,18 @@ function initForm() {
       } else if ([404, 405, 501].includes(response.status)) {
         // No server to deliver the message (a static host answers 404 or 405, an app without a mail account 501):
         // hand it to the visitor's mail app instead.
-        const mailto = `mailto:${qs('.info__value[href^="mailto:"]')?.textContent.trim() ?? ''}` +
+        const address = qs('.info__value[href^="mailto:"]')?.textContent.trim() ?? '';
+        const mailto = `mailto:${address}` +
           `?subject=${encodeURIComponent(payload.subject)}` +
           `&body=${encodeURIComponent(`${payload.message}\n\n— ${payload.name} (${payload.email})`)}`;
         say(t('Opening your mail app…', 'در حال باز کردن برنامه ایمیل…'));
+        pendingMail = { status, address, mailto };
         location.href = mailto;
+        // A desktop with no mail app set up ignores mailto: links and nothing happens, so the message above would
+        // never change. If this page still has the focus a moment later, the app did not open: show the address.
+        mailtoTimer = setTimeout(() => {
+          if (document.hasFocus()) flushMailFallback();
+        }, 1600);
       } else {
         say(t('Something went wrong. Please try again later.', 'خطایی رخ داد. بعداً دوباره تلاش کنید.'), { error: true });
       }
@@ -143,6 +156,45 @@ function initForm() {
       submit.classList.remove('is-sending');
     }
   });
+
+  // The mail app opened and the visitor came back to this tab: the "Opening your mail app…" note is stale now,
+  // so replace it with the address hint. (A tab that stayed in front is handled by the timer above.)
+  const settle = () => {
+    if (pendingMail && document.visibilityState === 'visible') flushMailFallback();
+  };
+  document.addEventListener('visibilitychange', settle);
+  window.addEventListener('focus', settle);
+}
+
+/** Replace the "Opening…" note with the address hint (a link that opens the mail app again, and a copy button). */
+function flushMailFallback() {
+  const mail = pendingMail;
+  pendingMail = null;
+  clearTimeout(mailtoTimer);
+  if (mail) showMailFallback(mail.status, mail.address, mail.mailto);
+}
+
+/** The "did not open" note: the address as a link (trying the app again) and a copy button. */
+function showMailFallback(status, address, mailto) {
+  if (!address) return;
+  const link = el('a', { class: 'form__fallback-link', href: mailto }, address);
+  const copy = el('button', { class: 'copy form__fallback-copy', type: 'button', 'aria-label': t('Copy e-mail address', 'کپی ایمیل') });
+  copy.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>';
+  copy.addEventListener('click', async () => {
+    const ok = await copyText(address);
+    toast(ok ? t('Copied to clipboard', 'کپی شد') : t('Could not copy — select the text instead', 'کپی نشد. متن را دستی انتخاب کنید.'), { error: !ok });
+    if (!ok) return;
+    copy.classList.add('is-copied');
+    const icon = qs('use', copy);
+    icon?.setAttribute('href', '#i-check');
+    setTimeout(() => {
+      copy.classList.remove('is-copied');
+      icon?.setAttribute('href', '#i-copy');
+    }, 1400);
+  });
+  status.classList.remove('is-error');
+  status.replaceChildren(t('If your mail app did not open, email me at ', 'اگر برنامه ایمیل باز نشد، به این نشانی ایمیل بزنید: '), link, copy);
+  status.hidden = false;
 }
 
 /** On a narrow card the address wraps (see .info__value); offer a break after the "@" so it never splits mid-word. */
