@@ -528,7 +528,10 @@ function pageContact(active) {
         </div>
     </div>
 
-    <form class="card card--form glass-host" data-glass="card" data-contact-form action="/api/contact" method="post" novalidate>
+    <form class="card card--form glass-host" data-glass="card" data-contact-form action="https://formsubmit.co/${esc(contact.Email)}" method="post" novalidate>
+        <input type="hidden" name="_subject" value="${t('Message from the portfolio contact form', 'پیام از فرم تماس سایت')}" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
         <h2 class="card__title">${t('Send a Message', 'ارسال پیام')}</h2>
 
         <div class="field">
@@ -552,7 +555,7 @@ function pageContact(active) {
             <p class="field__error" id="cf-message-error" hidden></p>
         </div>
 
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <button class="btn btn--primary btn--send" type="submit"><span class="btn__label">${t('Send Message', 'ارسال پیام')}</span></button>
         <p class="form__status" role="status" aria-live="polite" hidden></p>

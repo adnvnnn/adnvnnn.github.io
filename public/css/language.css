@@ -75,7 +75,7 @@ html[dir="rtl"] body * { letter-spacing: normal; }
 }
 
 /* Keep horizontal drag, slide transforms and their physical arrow controls in sync. */
-:is(.tiles, .plist__track, .carousel, .bar, .tag, .featured__title, a.info__value, .form__fallback-link, #cf-email) { direction: ltr; }
+:is(.tiles, .plist__track, .carousel, .bar, .tag, .featured__title, a.info__value, #cf-email) { direction: ltr; }
 [dir="rtl"] :is(.tile__desc, .tile__name, .bar__name) { unicode-bidi: plaintext; }
 [dir="rtl"] #cf-email:placeholder-shown { direction: rtl; }
 

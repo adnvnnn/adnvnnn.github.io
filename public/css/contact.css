@@ -193,24 +193,6 @@ a.info__value:hover {
   color: #ffc7bd;
 }
 
-/* Shown when the mail app did not open: the address as a link plus a small copy button. */
-.form__status .form__fallback-link {
-  color: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.form__status .form__fallback-copy {
-  display: inline-grid;
-  vertical-align: middle;
-  width: 26px;
-  height: 26px;
-  margin-inline-start: 4px;
-  border-radius: 8px;
-  font-size: 22px;
-}
-
 .btn--send.is-sending .btn__label::after {
   content: "…";
 }
@@ -403,14 +385,6 @@ a.info__value:hover {
     inset-inline-start: calc(40 * var(--u));
     bottom: calc(4 * var(--u));
     width: calc(598 * var(--u));
-    font-size: calc(13 * var(--u));
-    line-height: 1.25;
-  }
-
-  .form__status .form__fallback-copy {
-    width: calc(26.97 * var(--u));
-    height: calc(26.97 * var(--u));
-    border-radius: calc(8 * var(--u));
-    font-size: calc(26.97 * var(--u));
+    font-size: var(--fs-14);
   }
 }
