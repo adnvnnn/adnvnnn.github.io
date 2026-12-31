@@ -120,10 +120,9 @@ function initForm() {
         body: JSON.stringify(payload),
       });
       const data = await response.json().catch(() => null);
-      // FormSubmit answers errors with HTTP 200 and the string "false"; a first submission before activation
-      // returns an activation note (the message is held and delivered after the owner clicks the link).
-      const activation = /activat/i.test(data?.message ?? '');
-      const ok = response.ok && (data?.success === true || data?.success === 'true' || activation);
+      // FormSubmit answers errors with HTTP 200 and the string "false". Before the owner activates the form it
+      // answers with an activation note; treat that as a failure too, because no e-mail is delivered yet.
+      const ok = response.ok && data?.success === 'true';
 
       if (ok) {
         form.reset();
