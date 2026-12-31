@@ -364,6 +364,7 @@ FodyWeavers.xsd
 # Not part of the site source: image tooling, editor/assistant config and notes
 tools/
 .claude/
+.freebuff/
 *.md
 !README.md
 
