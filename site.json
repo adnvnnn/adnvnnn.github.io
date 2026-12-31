@@ -182,7 +182,7 @@
       "Client": "tsma",
       "Title": "TSMA Pro",
       "Categories": [
-        "Web"
+        "Mobile"
       ],
       "Summary": "A production management system for TSMA, with a Blazor web panel and an ASP.NET Core API for managing products and parts.",
       "Tags": [
@@ -204,8 +204,7 @@
       "Client": "tsma",
       "Title": "TSMA Client",
       "Categories": [
-        "Web",
-        "Mobile"
+        "Web"
       ],
       "Summary": "The wholesale portal for TSMA's dealers, with a product catalog, dealer prices and discounts, a cart with a shipping volume estimate, order tracking, printable pre-invoices and order notifications, in Persian.",
       "Tags": [
@@ -238,8 +237,7 @@
       "Client": "tsma",
       "Title": "TSMA Career",
       "Categories": [
-        "Web",
-        "Mobile"
+        "Web"
       ],
       "Summary": "The careers portal for TSMA, a toy manufacturer, with open positions, a step-by-step application form with a photo, sign-in with a one-time phone code and a status page for each application, in Persian.",
       "Tags": [
