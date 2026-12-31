@@ -131,10 +131,33 @@
     "Windows"
   ],
   "Clients": {
-    "tsma": { "Name": "TSMA", "Url": "https://tsma-co.ir/", "Icon": "/assets/img/clients/tsma.png" },
+    "tsma": { "Name": "TSMA", "Url": "https://tsma-co.ir/", "Icon": "/assets/img/clients/tsma.webp" },
+    "beta": { "Name": "Beta Sport", "NameFa": "بتا اسپرت", "Url": "https://betasport.ir", "Icon": "/assets/img/clients/beta.png" },
     "aae": { "Name": "Arka Altin Electronic", "NameFa": "آرکا آلتین الکترونیک", "Url": "https://aaelectronic.ir/", "Icon": "/assets/img/clients/aae.png" }
   },
   "Projects": [
+    {
+      "Id": "beta-pro",
+      "Client": "beta",
+      "Title": "Beta Pro",
+      "Categories": [
+        "Web"
+      ],
+      "Summary": "A modular operations platform for manufacturing, with production and line control, inventory, procurement, finance, laboratory quality control, audit and dashboards.",
+      "Tags": [
+        ".NET 10",
+        "ASP.NET Core",
+        "Blazor",
+        "Modular architecture",
+        "Production",
+        "Quality control"
+      ],
+      "Cover": "/assets/img/projects/beta-pro/logo.png",
+      "Images": [],
+      "Period": "",
+      "LiveUrl": "",
+      "SourceUrl": ""
+    },
     {
       "Id": "prodkeeper",
       "Title": "ProdKeeper",
