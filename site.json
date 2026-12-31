@@ -184,6 +184,28 @@
       "SourceUrl": "https://github.com/adnvnnn/prodkeeper"
     },
     {
+      "Id": "tsma-pro",
+      "Client": "tsma",
+      "Title": "TSMA Pro",
+      "Categories": [
+        "Web"
+      ],
+      "Summary": "A production management system for TSMA, with a Blazor web panel and an ASP.NET Core API for managing products and parts.",
+      "Tags": [
+        ".NET 8",
+        "Blazor Server",
+        "ASP.NET Core API",
+        "EF Core",
+        "SQL Server",
+        "RTL"
+      ],
+      "Cover": "/assets/img/projects/tsma-pro/logo.png",
+      "Images": [],
+      "Period": "",
+      "LiveUrl": "",
+      "SourceUrl": ""
+    },
+    {
       "Id": "tsma-client",
       "Client": "tsma",
       "Title": "TSMA Client",
