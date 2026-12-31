@@ -64,12 +64,6 @@
       "Description": "My main framework: ASP.NET Core, Razor Pages, Blazor and Entity Framework."
     },
     {
-      "Name": "Coding",
-      "Level": 90,
-      "Icon": "terminal",
-      "Description": "I write code that solves the problem in the simplest way, and I keep it easy to change."
-    },
-    {
       "Name": "Source Control",
       "Level": 85,
       "Icon": "git-branch",
